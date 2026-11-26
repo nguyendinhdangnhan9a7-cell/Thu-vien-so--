@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thư Viện Số Cá Nhân - FPT Polytechnic (PK04809)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            fpt: {
+              orange: '#F26522',
+              orangeDark: '#D35012',
+              navy: '#0F172A',
+              bee: '#FFB800',
+              teal: '#0D9488',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Hiệu ứng chuyển đổi màu mượt mà toàn trang */
+    * {
+      transition-property: background-color, border-color, color, fill, stroke, opacity, transform;
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+      transition-duration: 240ms;
+    }
+
+    /* Reveal on scroll */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Xung nhịp dữ liệu Slide 2 */
+    @keyframes pulseFlow {
+      0% { transform: scaleX(0); opacity: 0.2; }
+      50% { transform: scaleX(1); opacity: 1; }
+      100% { transform: scaleX(0); opacity: 0.2; }
+    }
+    .data-pulse-active {
+      animation: pulseFlow 1.4s ease-in-out infinite;
+      transform-origin: left center;
+    }
+
+    /* Xoay nhẹ vòng lặp Vibe Coding Slide 6 */
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vibe-orbit-slow {
+      animation: slowSpin 26s linear infinite;
+    }
+
+    /* 3D Flip Card Slide 8 */
+    .flip-card {
+      perspective: 1000px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flip-card.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Custom scrollbar tinh tế */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(242, 101, 34, 0.75);
+    }
+
+    .highlight-match {
+      background-color: rgba(255, 184, 0, 0.35);
+      border-radius: 4px;
+      padding: 0 2px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-fpt-orange/20 selection:text-fpt-orange">
+
+  <!-- Thanh tiến trình đọc trang trên cùng -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-slate-200/70 dark:bg-slate-800/70">
+    <div id="readingProgress" class="h-full w-0 bg-gradient-to-r from-fpt-orange via-amber-500 to-teal-500 transition-all duration-150"></div>
+  </div>
+
+  <!-- Thanh điều hướng trên cùng -->
+  <header class="sticky top-1 z-40 mx-auto max-w-[1440px] px-3 sm:px-6 pt-2">
+    <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white/90 px-4 py-3 shadow-sm backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/90">
+      <!-- Thương hiệu FPT Polytechnic & Bee CDIO -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-fpt-orange to-amber-500 text-white shadow-md shadow-fpt-orange/20">
+          <span class="font-mono text-sm font-bold">🐝</span>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white truncate">
+              Thư Viện Số CNTT · FPT Polytechnic
+            </span>
+            <span class="rounded-full bg-fpt-orange/15 px-2.5 py-0.5 font-mono text-xs font-semibold text-fpt-orange">
+              PK04809
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 truncate">
+            Học tập chủ động · Chuẩn CDIO · Tổng hợp 8 Slide nền tảng Kỷ nguyên số
+          </p>
+        </div>
+      </div>
+
+      <!-- Thanh tìm kiếm nhanh + nút đổi giao diện Sáng/Tối -->
+      <div class="flex items-center gap-2 sm:gap-3 w-full sm:w-auto justify-end">
+        <div class="relative flex-1 sm:w-64 md:w-72">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Tìm từ khóa: TCP/IP, Vibe, Luật AI, RAM..."
+            class="w-full rounded-xl border border-slate-200 bg-slate-100/80 py-2 pl-9 pr-16 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:border-fpt-orange focus:bg-white focus:outline-none focus:ring-2 focus:ring-fpt-orange/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder-slate-500 dark:focus:bg-slate-900"
+          />
+          <svg class="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+          </svg>
+          <div id="searchControls" class="absolute right-2 top-1.5 hidden items-center gap-1">
+            <span id="searchCount" class="font-mono text-[11px] font-semibold text-fpt-orange">0</span>
+            <button id="prevMatchBtn" title="Kết quả trước" class="rounded p-1 text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700">↑</button>
+            <button id="nextMatchBtn" title="Kết quả tiếp" class="rounded p-1 text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700">↓</button>
+            <button id="clearSearchBtn" title="Xóa tìm kiếm" class="rounded p-1 text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700">✕</button>
+          </div>
+        </div>
+
+        <button
+          id="themeToggleBtn"
+          type="button"
+          aria-label="Chuyển đổi chế độ Sáng / Tối"
+          class="flex shrink-0 items-center gap-2 rounded-xl border border-slate-200 bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700 hover:border-fpt-orange/50 hover:bg-fpt-orange/10 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+        >
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel" class="hidden md:inline">Chế độ Tối</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Thanh mục lục ngang nhanh trên Mobile / Tablet -->
+    <nav aria-label="Mục lục nhanh trên di động" class="mt-2 flex lg:hidden items-center gap-1.5 overflow-x-auto pb-2 no-scrollbar">
+      <a href="#slide-1" data-toc-link="slide-1" class="mobile-toc shrink-0 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">01. CMCN & CĐS</a>
+      <a href="#slide-2" data-toc-link="slide-2" class="mobile-toc shrink-0 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">02. Phần cứng</a>
+      <a href="#slide-3" data-toc-link="slide-3" class="mobile-toc shrink-0 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">03. Hệ điều hành</a>
+      <a href="#slide-4" data-toc-link="slide-4" class="mobile-toc shrink-0 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">04. Phần mềm & Cloud</a>
+      <a href="#slide-5" data-toc-link="slide-5" class="mobile-toc shrink-0 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">05. Mạng & IoT</a>
+      <a href="#slide-6" data-toc-link="slide-6" class="mobile-toc shrink-0 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">06. Tư duy & Tự động hóa</a>
+      <a href="#slide-7" data-toc-link="slide-7" class="mobile-toc shrink-0 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">07. AI & Dữ liệu</a>
+      <a href="#slide-8" data-toc-link="slide-8" class="mobile-toc shrink-0 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">08. An toàn & Luật</a>
+    </nav>
+  </header>
+
+  <!-- Khung bố cục chính: Sidebar Mục lục cố định (Desktop) + Nội dung 8 Slide -->
+  <div class="mx-auto max-w-[1440px] px-3 sm:px-6 pt-4 pb-20">
+    <div class="flex flex-col lg:flex-row gap-6 items-start">
+
+      <!-- Sidebar Mục lục cố định trên Desktop -->
+      <aside class="hidden lg:block w-72 xl:w-80 shrink-0 sticky top-24">
+        <div class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-slate-800">
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-fpt-orange font-semibold">Mục lục bài giảng</p>
+              <h2 class="text-sm font-bold text-slate-900 dark:text-white">8 Chuyên đề Nền tảng</h2>
+            </div>
+            <span class="rounded-lg bg-amber-400/20 px-2 py-1 font-mono text-xs font-bold text-amber-600 dark:text-amber-300">CDIO</span>
+          </div>
+
+          <ul id="desktopToc" class="mt-3 space-y-1">
+            <li>
+              <a href="#slide-1" data-toc-link="slide-1" class="toc-item flex items-start gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800/80">
+                <span class="font-mono font-bold text-fpt-orange">01</span>
+                <span>CMCN 4.0, CNTT 4.0 & Chuyển đổi số</span>
+              </a>
+            </li>
+            <li>
+              <a href="#slide-2" data-toc-link="slide-2" class="toc-item flex items-start gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800/80">
+                <span class="font-mono font-bold text-fpt-orange">02</span>
+                <span>Kiến trúc & Phần cứng máy tính</span>
+              </a>
+            </li>
+            <li>
+              <a href="#slide-3" data-toc-link="slide-3" class="toc-item flex items-start gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800/80">
+                <span class="font-mono font-bold text-fpt-orange">03</span>
+                <span>Hệ điều hành & Môi trường đa nền tảng</span>
+              </a>
+            </li>
+            <li>
+              <a href="#slide-4" data-toc-link="slide-4" class="toc-item flex items-start gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800/80">
+                <span class="font-mono font-bold text-fpt-orange">04</span>
+                <span>Phần mềm, Đám mây & Nền tảng</span>
+              </a>
+            </li>
+            <li>
+              <a href="#slide-5" data-toc-link="slide-5" class="toc-item flex items-start gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800/80">
+                <span class="font-mono font-bold text-fpt-orange">05</span>
+                <span>Mạng kỷ nguyên số & Internet 4.0</span>
+              </a>
+            </li>
+            <li>
+              <a href="#slide-6" data-toc-link="slide-6" class="toc-item flex items-start gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800/80">
+                <span class="font-mono font-bold text-fpt-orange">06</span>
+                <span>Tư duy lập trình & Tự động hóa</span>
+              </a>
+            </li>
+            <li>
+              <a href="#slide-7" data-toc-link="slide-7" class="toc-item flex items-start gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800/80">
+                <span class="font-mono font-bold text-fpt-orange">07</span>
+                <span>Trí tuệ nhân tạo, Dữ liệu & Công việc</span>
+              </a>
+            </li>
+            <li>
+              <a href="#slide-8" data-toc-link="slide-8" class="toc-item flex items-start gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800/80">
+                <span class="font-mono font-bold text-fpt-orange">08</span>
+                <span>An toàn thông tin & Đạo đức số</span>
+              </a>
+            </li>
+          </ul>
+
+          <!-- Thẻ ghi chú phong cách Ong Vàng FPT Polytechnic -->
+          <div class="mt-4 rounded-xl bg-gradient-to-br from-amber-500/10 via-fpt-orange/10 to-teal-500/10 p-3 border border-amber-400/30">
+            <p class="text-xs font-semibold text-slate-800 dark:text-slate-200">🐝 Gợi ý tự học năm nhất:</p>
+            <p class="mt-1 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400">
+              Vận dụng khung <strong>Conceive – Design – Implement – Operate</strong>: đọc lý thuyết, bấm mô phỏng trực quan và tự đặt câu hỏi thực hành.
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Khu vực nội dung chính 8 Slide -->
+      <main id="contentRoot" class="flex-1 min-w-0 space-y-10">
+
+        <!-- Hero Banner -->
+        <section class="rounded-3xl border border-slate-200/90 bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800 p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
+          <div class="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-fpt-orange/25 blur-3xl"></div>
+          <div class="pointer-events-none absolute -bottom-20 left-10 h-56 w-56 rounded-full bg-teal-500/20 blur-3xl"></div>
+
+          <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="space-y-3 max-w-2xl">
+              <div class="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-400/15 px-3 py-1 text-xs font-semibold text-amber-300">
+                <span>🐝 FPT Polytechnic · Mã hồ sơ PK04809</span>
+                <span>•</span>
+                <span>CDIO Active Learning</span>
+              </div>
+              <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+                Thư Viện Số Cá Nhân Ngành Công Nghệ Thông Tin
+              </h1>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Hệ thống kiến thức nền tảng toàn diện dành cho sinh viên năm nhất: từ CMCN 4.0 & Chuyển đổi số, Phần cứng – Hệ điều hành – Đám mây – Mạng & IoT, đến Tư duy lập trình, Vibe Coding, AI/Dữ liệu và An toàn thông tin & Pháp luật số.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 shrink-0">
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-sm">
+                <div class="font-mono text-xl font-bold text-fpt-orange">08</div>
+                <div class="text-xs text-slate-300">Slide chuyên đề</div>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-sm">
+                <div class="font-mono text-xl font-bold text-amber-300">CDIO</div>
+                <div class="text-xs text-slate-300">Học qua làm thực tế</div>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-sm">
+                <div class="font-mono text-xl font-bold text-teal-300">8 Lab</div>
+                <div class="text-xs text-slate-300">Mô phỏng tương tác</div>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-sm">
+                <div class="font-mono text-xl font-bold text-sky-300">2026</div>
+                <div class="text-xs text-slate-300">Cập nhật Luật số VN</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SLIDE 1: TỔNG QUAN VỀ CMCN 4.0, CNTT 4.0 & CHUYỂN ĐỔI SỐ (CĐS)       -->
+        <!-- ===================================================================== -->
+        <section id="slide-1" data-slide-id="slide-1" class="reveal-section rounded-3xl border border-slate-200 bg-white p-5 sm:p-7 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4 dark:border-slate-800">
+            <div>
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-fpt-orange">Slide 01 · Kỷ nguyên số</span>
+              <h2 class="mt-1 text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                Tổng quan về CMCN 4.0, CNTT 4.0 & Chuyển đổi số (CĐS)
+              </h2>
+            </div>
+            <span class="rounded-xl bg-slate-100 px-3 py-1 font-mono text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+              1.0 → 4.0 & Năng lực sinh viên
+            </span>
+          </div>
+
+          <!-- Tương tác đặc thù Slide 1: Dòng thời gian CMCN 1.0 -> 4.0 bấm chọn xem chi tiết -->
+          <div class="mt-6">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Dòng thời gian 4 cuộc Cách mạng Công nghiệp (Bấm chọn từng giai đoạn)
+              </h3>
+              <span class="text-xs text-fpt-orange font-medium">Tương tác trực tiếp</span>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3" id="irTimelineButtons">
+              <button type="button" data-ir="1.0" class="ir-btn rounded-2xl border-2 border-fpt-orange bg-fpt-orange/10 p-3.5 text-left">
+                <div class="font-mono text-xs font-bold text-fpt-orange">1.0 · ~1784</div>
+                <div class="mt-1 text-sm font-bold text-slate-900 dark:text-white">Cơ khí hóa</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Hơi nước & dệt cơ</div>
+              </button>
+              <button type="button" data-ir="2.0" class="ir-btn rounded-2xl border border-slate-200 bg-slate-50 p-3.5 text-left hover:border-fpt-orange/50 dark:border-slate-700 dark:bg-slate-800/60">
+                <div class="font-mono text-xs font-bold text-slate-500 dark:text-slate-400">2.0 · Cuối TK 19</div>
+                <div class="mt-1 text-sm font-bold text-slate-900 dark:text-white">Điện khí hóa</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Dây chuyền sản xuất hàng loạt</div>
+              </button>
+              <button type="button" data-ir="3.0" class="ir-btn rounded-2xl border border-slate-200 bg-slate-50 p-3.5 text-left hover:border-fpt-orange/50 dark:border-slate-700 dark:bg-slate-800/60">
+                <div class="font-mono text-xs font-bold text-slate-500 dark:text-slate-400">3.0 · ~1969</div>
+                <div class="mt-1 text-sm font-bold text-slate-900 dark:text-white">Tự động hóa & IT</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Bán dẫn, máy tính, PLC</div>
+              </button>
+              <button type="button" data-ir="4.0" class="ir-btn rounded-2xl border border-slate-200 bg-slate-50 p-3.5 text-left hover:border-fpt-orange/50 dark:border-slate-700 dark:bg-slate-800/60">
+                <div class="font-mono text-xs font-bold text-slate-500 dark:text-slate-400">4.0 · Hiện nay</div>
+                <div class="mt-1 text-sm font-bold text-slate-900 dark:text-white">Hệ thống thông minh</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Cyber-Physical & Dữ liệu</div>
+              </button>
+            </div>
+
+            <!-- Hộp hiển thị chi tiết giai đoạn CMCN -->
+            <div id="irDetailBox" class="mt-3 rounded-2xl border border-amber-400/30 bg-amber-500/5 p-4 dark:bg-amber-500/10">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <h4 id="irTitle" class="text-base font-bold text-slate-900 dark:text-white">CMCN 1.0 – Cơ khí hóa bằng năng lượng nước và hơi nước</h4>
+                <span id="irBadge" class="w-fit rounded-lg bg-fpt-orange px-2.5 py-1 font-mono text-xs font-semibold text-white">Giai đoạn 1.0</span>
+              </div>
+              <p id="irDesc" class="mt-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                Đánh dấu bước chuyển từ lao động thủ công sang cơ khí hóa. Máy hơi nước, khung cửi cơ khí và đường sắt giúp tăng năng suất vượt bậc, đặt nền móng cho nhà máy hiện đại đầu tiên.
+              </p>
+              <p id="irImpact" class="mt-2 text-xs font-medium text-teal-700 dark:text-teal-300">
+                Liên hệ CNTT 4.0 & Chuyển đổi số: Khác với tin học hóa đơn thuần (số hóa quy trình cũ), CĐS tái cấu trúc mô hình vận hành và tạo giá trị mới dựa trên dữ liệu & kết nối số.
+              </p>
+            </div>
+          </div>
+
+          <!-- 4 Công nghệ nền tảng & Cơ hội / Kỹ năng sinh viên CNTT -->
+          <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 space-y-3">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">4 Công nghệ nền tảng cốt lõi của CMCN 4.0 & CNTT 4.0</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/40">
+                  <div class="font-mono text-xs font-bold text-fpt-orange">01 · AI</div>
+                  <div class="mt-1 font-bold text-sm text-slate-900 dark:text-white">Trí tuệ nhân tạo (Artificial Intelligence)</div>
+                  <p class="mt-1 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                    Máy học, thị giác máy tính, xử lý ngôn ngữ tự nhiên và AI tạo sinh giúp nhận diện mẫu, dự báo, tối ưu hóa và tự động hóa tác vụ tri thức.
+                  </p>
+                </div>
+                <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/40">
+                  <div class="font-mono text-xs font-bold text-teal-600 dark:text-teal-400">02 · IoT</div>
+                  <div class="mt-1 font-bold text-sm text-slate-900 dark:text-white">Internet vạn vật (Internet of Things)</div>
+                  <p class="mt-1 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                    Kết nối cảm biến, thiết bị điều khiển và vật thể thông minh qua mạng để thu thập dữ liệu thời gian thực từ thế giới vật lý.
+                  </p>
+                </div>
+                <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/40">
+                  <div class="font-mono text-xs font-bold text-amber-600 dark:text-amber-400">03 · BIG DATA</div>
+                  <div class="mt-1 font-bold text-sm text-slate-900 dark:text-white">Dữ liệu lớn (Big Data)</div>
+                  <p class="mt-1 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                    Tập dữ liệu khổng lồ, đa dạng cấu trúc, tốc độ cao và độ tin cậy cần phân tích để trích xuất tri thức ra quyết định.
+                  </p>
+                </div>
+                <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/40">
+                  <div class="font-mono text-xs font-bold text-sky-600 dark:text-sky-400">04 · CLOUD</div>
+                  <div class="mt-1 font-bold text-sm text-slate-900 dark:text-white">Điện toán đám mây (Cloud Computing)</div>
+                  <p class="mt-1 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                    Cung cấp hạ tầng tính toán, lưu trữ và dịch vụ theo nhu cầu qua Internet, linh hoạt mở rộng và tối ưu chi phí vận hành.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/40 flex flex-col justify-between">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white">Cơ hội nghề nghiệp & Kỹ năng sinh viên CNTT</h3>
+                <p class="mt-1 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  <strong>Cơ hội:</strong> Kỹ sư phần mềm, phát triển web/mobile, quản trị hệ thống & cloud, an ninh mạng, phân tích dữ liệu, kỹ sư AI/tự động hóa, triển khai giải pháp chuyển đổi số.
+                </p>
+                <div class="mt-3 space-y-2">
+                  <div class="text-xs font-semibold text-slate-800 dark:text-slate-200">Bộ kỹ năng cốt lõi theo tinh thần CDIO & Ong Vàng:</div>
+                  <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+                    <li class="flex items-start gap-2"><span class="text-fpt-orange font-bold">▸</span><span><strong>Tư duy nền tảng & giải quyết vấn đề:</strong> Hiểu bản chất kỹ thuật trước khi phụ thuộc công cụ.</span></li>
+                    <li class="flex items-start gap-2"><span class="text-fpt-orange font-bold">▸</span><span><strong>Học tập chủ động & tự cập nhật:</strong> Đọc tài liệu kỹ thuật, làm dự án thực tế liên tục.</span></li>
+                    <li class="flex items-start gap-2"><span class="text-fpt-orange font-bold">▸</span><span><strong>Làm việc nhóm, giao tiếp & tiếng Anh chuyên ngành:</strong> Phối hợp liên ngành và tiếp cận chuẩn quốc tế.</span></li>
+                    <li class="flex items-start gap-2"><span class="text-fpt-orange font-bold">▸</span><span><strong>Đạo đức nghề nghiệp & an toàn thông tin:</strong> Tôn trọng bản quyền, dữ liệu cá nhân và pháp luật.</span></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="mt-4 rounded-xl bg-fpt-orange/10 px-3 py-2 text-[11px] font-medium text-fpt-orange">
+                Chuyển đổi số = Văn hóa + Quy trình + Công nghệ (CNTT 4.0 là động lực, con người là trung tâm).
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SLIDE 2: KIẾN TRÚC & PHẦN CỨNG MÁY TÍNH                             -->
+        <!-- ===================================================================== -->
+        <section id="slide-2" data-slide-id="slide-2" class="reveal-section rounded-3xl border border-slate-200 bg-white p-5 sm:p-7 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4 dark:border-slate-800">
+            <div>
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-fpt-orange">Slide 02 · Hardware & Architecture</span>
+              <h2 class="mt-1 text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                Kiến trúc & Phần cứng máy tính
+              </h2>
+            </div>
+            <span class="rounded-xl bg-slate-100 px-3 py-1 font-mono text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+              IPC-S · 5 Thế hệ · Cấu hình học tập
+            </span>
+          </div>
+
+          <!-- Tương tác đặc thù Slide 2: Sơ đồ luồng Input -> Process -> Output -> Storage có xung nhịp dữ liệu -->
+          <div class="mt-6 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-800/40">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white">
+                  Mô hình xử lý thông tin: Input → Process → Output → Storage
+                </h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">
+                  Bấm chạy xung nhịp dữ liệu để quan sát luồng tín hiệu đi qua từng khối phần cứng.
+                </p>
+              </div>
+              <button id="runPulseBtn" type="button" class="rounded-xl bg-fpt-orange px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-fpt-orangeDark">
+                ⚡ Chạy xung nhịp dữ liệu
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-stretch">
+              <div id="stage-input" class="pipeline-stage rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs font-bold text-sky-600 dark:text-sky-400">1. INPUT</span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-600 stage-dot"></span>
+                </div>
+                <div class="mt-1.5 font-bold text-sm text-slate-900 dark:text-white">Thiết bị nhập</div>
+                <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">
+                  Bàn phím, chuột, webcam, microphone, màn hình cảm ứng, cảm biến chuyển dữ liệu thành tín hiệu số.
+                </p>
+                <div class="mt-3 h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                  <div class="stage-bar h-full w-0 bg-sky-500"></div>
+                </div>
+              </div>
+
+              <div id="stage-process" class="pipeline-stage rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs font-bold text-fpt-orange">2. PROCESS</span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-600 stage-dot"></span>
+                </div>
+                <div class="mt-1.5 font-bold text-sm text-slate-900 dark:text-white">CPU (CU, ALU, Registers)</div>
+                <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">
+                  Giải mã lệnh, tính toán số học/logic, điều phối xung nhịp (GHz), số nhân/luồng, bộ nhớ Cache (L1/L2/L3); Intel & AMD.
+                </p>
+                <div class="mt-3 h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                  <div class="stage-bar h-full w-0 bg-fpt-orange"></div>
+                </div>
+              </div>
+
+              <div id="stage-output" class="pipeline-stage rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs font-bold text-amber-600 dark:text-amber-400">3. OUTPUT</span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-600 stage-dot"></span>
+                </div>
+                <div class="mt-1.5 font-bold text-sm text-slate-900 dark:text-white">Thiết bị xuất</div>
+                <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">
+                  Màn hình (LCD/OLED, độ phân giải, tần số quét), loa/tai nghe, máy in, máy chiếu hiển thị kết quả.
+                </p>
+                <div class="mt-3 h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                  <div class="stage-bar h-full w-0 bg-amber-500"></div>
+                </div>
+              </div>
+
+              <div id="stage-storage" class="pipeline-stage rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs font-bold text-teal-600 dark:text-teal-400">4. STORAGE</span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-600 stage-dot"></span>
+                </div>
+                <div class="mt-1.5 font-bold text-sm text-slate-900 dark:text-white">Bộ nhớ & Lưu trữ</div>
+                <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">
+                  RAM (DDR4/DDR5 khả biến), ROM (BIOS/UEFI không khả biến), ổ cứng SSD (NVMe/SATA) & HDD (cơ từ).
+                </p>
+                <div class="mt-3 h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                  <div class="stage-bar h-full w-0 bg-teal-500"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kiến thức chi tiết Slide 2: 5 thế hệ, Phân loại thiết bị, Linh kiện, Máy tính lượng tử -->
+          <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="rounded-2xl border border-slate-200/80 p-4 dark:border-slate-800 space-y-3">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">5 Thế hệ máy tính & Phân loại thiết bị</h3>
+              <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+                <li><strong>Thế hệ 1 (1940s–1950s):</strong> Đèn chân không, cồng kềnh, tỏa nhiệt lớn, lập trình máy/hợp ngữ (ENIAC).</li>
+                <li><strong>Thế hệ 2 (1950s–1960s):</strong> Bóng bán dẫn (Transistor), nhỏ gọn và ổn định hơn.</li>
+                <li><strong>Thế hệ 3 (1960s–1970s):</strong> Mạch tích hợp (IC), hiệu năng tăng mạnh, xuất hiện hệ điều hành đa nhiệm.</li>
+                <li><strong>Thế hệ 4 (1970s–nay):</strong> Vi xử lý (Microprocessor / VLSI), máy tính cá nhân bùng nổ.</li>
+                <li><strong>Thế hệ 5 (Hiện tại & tương lai):</strong> AI, xử lý song song, nhận thức ngữ cảnh & điện toán lượng tử.</li>
+              </ul>
+              <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400">
+                <strong>Phân loại:</strong> <em>PC (Desktop)</em> mạnh mẽ, dễ nâng cấp; <em>Laptop</em> cơ động; <em>Tablet</em> cảm ứng gọn nhẹ; <em>Smartphone</em> máy tính bỏ túi kết nối liên tục.
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200/80 p-4 dark:border-slate-800 space-y-3">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Linh kiện cốt lõi & Máy tính lượng tử</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                <div class="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/50">
+                  <div class="font-bold text-slate-800 dark:text-slate-100">RAM (DDR4 / DDR5)</div>
+                  <p class="mt-1 text-slate-600 dark:text-slate-400">Lưu dữ liệu/chương trình đang chạy; mất dữ liệu khi tắt nguồn. DDR5 có băng thông cao hơn DDR4.</p>
+                </div>
+                <div class="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/50">
+                  <div class="font-bold text-slate-800 dark:text-slate-100">ROM (BIOS / UEFI)</div>
+                  <p class="mt-1 text-slate-600 dark:text-slate-400">Lưu firmware khởi động (POST, boot OS). UEFI hiện đại, hỗ trợ ổ dung lượng lớn & Secure Boot.</p>
+                </div>
+                <div class="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/50">
+                  <div class="font-bold text-slate-800 dark:text-slate-100">SSD vs HDD</div>
+                  <p class="mt-1 text-slate-600 dark:text-slate-400">SSD (bộ nhớ flash, không cơ quay) tốc độ vượt trội, chống sốc tốt; HDD lưu trữ lớn chi phí thấp/TB.</p>
+                </div>
+                <div class="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/50">
+                  <div class="font-bold text-slate-800 dark:text-slate-100">Máy tính lượng tử (Quantum)</div>
+                  <p class="mt-1 text-slate-600 dark:text-slate-400">Dùng <strong>Qubit</strong> (chồng chất & vướng víu lượng tử) thay vì bit 0/1 cổ điển, phù hợp bài toán mô phỏng & tối ưu phức tạp.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tương tác đặc thù Slide 2: Bộ lọc cấu hình học tập sinh viên CNTT -->
+          <div class="mt-5 rounded-2xl border border-teal-500/30 bg-teal-500/5 p-4 dark:bg-teal-500/10">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">
+                Bộ lọc tiêu chí chọn máy học tập cho sinh viên CNTT FPT Polytechnic
+              </h3>
+              <div class="flex flex-wrap gap-2" id="specFilterGroup">
+                <button type="button" data-spec="basic" class="spec-btn rounded-xl bg-teal-600 px-3 py-1.5 text-xs font-semibold text-white">Cơ bản & Lập trình nền tảng</button>
+                <button type="button" data-spec="web-mobile" class="spec-btn rounded-xl border border-teal-600/40 bg-white px-3 py-1.5 text-xs font-semibold text-teal-700 dark:bg-slate-900 dark:text-teal-300">Web / Mobile / Docker</button>
+                <button type="button" data-spec="ai-3d" class="spec-btn rounded-xl border border-teal-600/40 bg-white px-3 py-1.5 text-xs font-semibold text-teal-700 dark:bg-slate-900 dark:text-teal-300">Đồ họa / AI / Máy ảo nặng</button>
+              </div>
+            </div>
+            <div id="specRecommendation" class="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <div class="rounded-xl bg-white p-3 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800">
+                <span class="text-slate-400">CPU khuyến nghị</span>
+                <div id="specCpu" class="mt-0.5 font-bold text-slate-900 dark:text-white">Core i5 / Ryzen 5 (từ 6 nhân)</div>
+              </div>
+              <div class="rounded-xl bg-white p-3 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800">
+                <span class="text-slate-400">RAM tối thiểu / khuyên dùng</span>
+                <div id="specRam" class="mt-0.5 font-bold text-slate-900 dark:text-white">16GB RAM (DDR4/DDR5)</div>
+              </div>
+              <div class="rounded-xl bg-white p-3 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800">
+                <span class="text-slate-400">Ổ cứng & Màn hình</span>
+                <div id="specStorage" class="mt-0.5 font-bold text-slate-900 dark:text-white">SSD 512GB NVMe · 14"–15.6" Full HD</div>
+              </div>
+              <div class="rounded-xl bg-white p-3 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800">
+                <span class="text-slate-400">Lưu ý thực tế</span>
+                <div id="specNote" class="mt-0.5 font-semibold text-teal-700 dark:text-teal-300">Pin ổn, bàn phím gõ tốt, dễ mang đi học.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SLIDE 3: TỔNG QUAN VỀ HỆ ĐIỀU HÀNH & MÔI TRƯỜNG SỐ ĐA NỀN TẢNG         -->
+        <!-- ===================================================================== -->
+        <section id="slide-3" data-slide-id="slide-3" class="reveal-section rounded-3xl border border-slate-200 bg-white p-5 sm:p-7 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4 dark:border-slate-800">
+            <div>
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-fpt-orange">Slide 03 · Operating Systems</span>
+              <h2 class="mt-1 text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                Tổng quan về Hệ điều hành & Môi trường số đa nền tảng
+              </h2>
+            </div>
+            <span class="rounded-xl bg-slate-100 px-3 py-1 font-mono text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+              Kernel · Bảo mật · Cloud-Native OS
+            </span>
+          </div>
+
+          <!-- Tương tác đặc thù Slide 3: Mô phỏng trực quan chức năng OS khi bấm chuyển tab -->
+          <div class="mt-6 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-800/40">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">
+                Mô phỏng trực quan chức năng & vận hành Hệ điều hành
+              </h3>
+              <div class="flex flex-wrap gap-2" id="osSimTabs">
+                <button type="button" data-ostab="process" class="os-tab rounded-xl bg-fpt-orange px-3 py-1.5 text-xs font-semibold text-white">Quản lý tiến trình</button>
+                <button type="button" data-ostab="memory" class="os-tab rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">Phân bổ RAM</button>
+                <button type="button" data-ostab="snapshot" class="os-tab rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">Snapshot & Backup</button>
+                <button type="button" data-ostab="privilege" class="os-tab rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">Least Privilege</button>
+              </div>
+            </div>
+
+            <div id="osSimPanel" class="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div>
+                  <h4 id="osSimTitle" class="text-sm font-bold text-slate-900 dark:text-white">Quản lý tiến trình (Process & Task Manager)</h4>
+                  <p id="osSimDesc" class="mt-1 text-xs text-slate-600 dark:text-slate-400">
+                    OS lập lịch CPU (CPU Scheduling) cho nhiều tiến trình chạy đồng thời, theo dõi PID, %CPU, trạng thái Ready/Running/Waiting và hỗ trợ kết thúc tiến trình treo qua Task Manager.
+                  </p>
+                </div>
+                <button id="osSimActionBtn" type="button" class="shrink-0 rounded-xl bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-fpt-orange dark:bg-slate-700 dark:hover:bg-fpt-orange">
+                  🔄 Cập nhật trạng thái mô phỏng
+                </button>
+              </div>
+              <div id="osSimVisual" class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
+                <div class="rounded-xl bg-slate-100 p-3 dark:bg-slate-800">
+                  <div class="text-slate-500">PID 1024 · code.exe</div>
+                  <div class="mt-1 text-sm font-bold text-fpt-orange">CPU 28% · Running</div>
+                </div>
+                <div class="rounded-xl bg-slate-100 p-3 dark:bg-slate-800">
+                  <div class="text-slate-500">PID 2048 · browser.exe</div>
+                  <div class="mt-1 text-sm font-bold text-teal-600 dark:text-teal-400">CPU 19% · Active</div>
+                </div>
+                <div class="rounded-xl bg-slate-100 p-3 dark:bg-slate-800">
+                  <div class="text-slate-500">PID 3096 · dockerd.exe</div>
+                  <div class="mt-1 text-sm font-bold text-amber-600 dark:text-amber-400">CPU 11% · Background</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Nội dung chi tiết Slide 3 -->
+          <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+            <div class="rounded-2xl border border-slate-200/80 p-4 dark:border-slate-800 space-y-2">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Góc nhìn, Hạt nhân & Chức năng</h3>
+              <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                <strong>Góc nhìn:</strong> Người dùng (giao diện dễ dùng, tiện lợi) & Hệ thống (bộ phân bổ tài nguyên, điều khiển phần cứng).
+              </p>
+              <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                <strong>Kiến trúc hạt nhân:</strong> <em>Monolithic</em> (nhanh, gộp nhiều dịch vụ trong kernel), <em>Layered</em> (phân lớp rõ ràng), <em>Microkernel</em> (tối giản kernel, tách dịch vụ ra user space), <em>LKMs</em> (nạp/gỡ module động).
+              </p>
+              <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                <strong>Chức năng:</strong> Quản lý tiến trình, bộ nhớ, thiết bị I/O, hệ thống tệp, bảo vệ & bảo mật.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200/80 p-4 dark:border-slate-800 space-y-2">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Sử dụng hiệu quả & Bảo vệ</h3>
+              <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                <strong>Least Privilege & MFA:</strong> Chỉ cấp quyền tối thiểu cần thiết; bật xác thực đa yếu tố (MFA) cho tài khoản quan trọng.
+              </p>
+              <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                <strong>Backup & Snapshot:</strong> <em>Full Backup</em> (sao lưu toàn bộ), <em>Incremental Backup</em> (chỉ sao lưu phần thay đổi từ lần trước), <em>Snapshot</em> (ảnh chụp trạng thái tức thời để khôi phục nhanh).
+              </p>
+              <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                <strong>ACL & macOS:</strong> Access Control List phân quyền chi tiết; macOS kết hợp GUI trực quan với Unix Shell (Terminal/Zsh) mạnh mẽ.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200/80 p-4 dark:border-slate-800 space-y-2">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Đa nền tảng, Container & AI OS</h3>
+              <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                <strong>Hệ sinh thái hợp nhất:</strong> Đồng bộ dữ liệu, phiên làm việc và ứng dụng xuyên suốt giữa laptop, tablet, smartphone và cloud.
+              </p>
+              <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                <strong>Ảo hóa vs Container/Docker:</strong> Máy ảo (VM) ảo hóa cả phần cứng + guest OS (nặng hơn); Container (Docker) chia sẻ kernel OS chủ, khởi động nhanh, đóng gói gọn nhẹ môi trường chạy.
+              </p>
+              <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                <strong>AI-Integrated & Self-learning OS:</strong> Tích hợp trợ lý AI hệ thống, tự tối ưu hiệu năng, năng lượng và phát hiện bất thường.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SLIDE 4: TỔNG QUAN VỀ PHẦN MỀM, ĐÁM MÂY, NỀN TẢNG                    -->
+        <!-- ===================================================================== -->
+        <section id="slide-4" data-slide-id="slide-4" class="reveal-section rounded-3xl border border-slate-200 bg-white p-5 sm:p-7 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4 dark:border-slate-800">
+            <div>
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-fpt-orange">Slide 04 · Software & Cloud</span>
+              <h2 class="mt-1 text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                Tổng quan về Phần mềm, Đám mây, Nền tảng
+              </h2>
+            </div>
+            <span class="rounded-xl bg-slate-100 px-3 py-1 font-mono text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+              IEEE 1991 · NIST/ISO Cloud · PaaS
+            </span>
+          </div>
+
+          <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Tương tác đặc thù Slide 4: Tháp mô hình đám mây IaaS / PaaS / SaaS -->
+            <div class="lg:col-span-6 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/40">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">
+                Tháp mô hình dịch vụ đám mây (Bấm vào từng tầng)
+              </h3>
+              <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                Khám phá mức độ kiểm soát của người dùng và ví dụ thực tế theo chuẩn NIST & ISO.
+              </p>
+
+              <div class="mt-4 space-y-2.5" id="cloudTower">
+                <button type="button" data-cloud="saas" class="cloud-layer w-full rounded-2xl border-2 border-amber-500 bg-amber-500/10 p-3.5 text-left">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-xs font-bold text-amber-600 dark:text-amber-400">SaaS · Software as a Service</span>
+                    <span class="text-[11px] font-semibold text-slate-500">Ít quản lý hạ tầng nhất</span>
+                  </div>
+                  <div class="mt-0.5 text-sm font-bold text-slate-900 dark:text-white">Phần mềm như một dịch vụ</div>
+                </button>
+
+                <button type="button" data-cloud="paas" class="cloud-layer w-full rounded-2xl border border-slate-200 bg-white p-3.5 text-left hover:border-teal-500 dark:border-slate-700 dark:bg-slate-900">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-xs font-bold text-teal-600 dark:text-teal-400">PaaS · Platform as a Service</span>
+                    <span class="text-[11px] font-semibold text-slate-500">Tập trung vào code & ứng dụng</span>
+                  </div>
+                  <div class="mt-0.5 text-sm font-bold text-slate-900 dark:text-white">Nền tảng như một dịch vụ</div>
+                </button>
+
+                <button type="button" data-cloud="iaas" class="cloud-layer w-full rounded-2xl border border-slate-200 bg-white p-3.5 text-left hover:border-fpt-orange dark:border-slate-700 dark:bg-slate-900">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-xs font-bold text-fpt-orange">IaaS · Infrastructure as a Service</span>
+                    <span class="text-[11px] font-semibold text-slate-500">Kiểm soát OS, middleware, runtime</span>
+                  </div>
+                  <div class="mt-0.5 text-sm font-bold text-slate-900 dark:text-white">Hạ tầng như một dịch vụ</div>
+                </button>
+              </div>
+
+              <div id="cloudDetailCard" class="mt-4 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
+                <h4 id="cloudTitle" class="text-sm font-bold text-slate-900 dark:text-white">SaaS – Software as a Service</h4>
+                <p id="cloudControl" class="mt-1 text-xs font-medium text-amber-600 dark:text-amber-400">
+                  Mức độ kiểm soát: Người dùng cấu hình ứng dụng & dữ liệu; nhà cung cấp vận hành toàn bộ hạ tầng, runtime, bảo mật nền tảng.
+                </p>
+                <p id="cloudExamples" class="mt-1.5 text-xs text-slate-600 dark:text-slate-400">
+                  Ví dụ: Google Workspace, Microsoft 365, Canva, ứng dụng web CRM/ERP chạy trực tiếp trên trình duyệt.
+                </p>
+              </div>
+            </div>
+
+            <!-- Kiến thức Phần mềm, Bản quyền, Mô hình triển khai Cloud & CSP -->
+            <div class="lg:col-span-6 space-y-4 text-xs">
+              <div class="rounded-2xl border border-slate-200/80 p-4 dark:border-slate-800 space-y-2">
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white">Phần mềm (IEEE 1991) & Bản quyền</h3>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                  <strong>Định nghĩa IEEE 1991:</strong> Tập hợp các chương trình máy tính, thủ tục, tài liệu và dữ liệu liên quan phục vụ vận hành hệ thống máy tính.
+                </p>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                  <strong>Phân loại:</strong> Phần mềm hệ thống vs ứng dụng; phần mềm cơ bản, chuyên dụng, <em>Firmware</em> (nhúng điều khiển phần cứng) và <em>Phần mềm nguồn mở (OSS)</em>.
+                </p>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                  <strong>Bản quyền phần mềm:</strong> Thương mại (Proprietary), nguồn mở (MIT, Apache 2.0, GPL), dùng thử/freemium. Sinh viên cần tuân thủ giấy phép khi đưa code lên repository hoặc thương mại hóa.
+                </p>
+              </div>
+
+              <div class="rounded-2xl border border-slate-200/80 p-4 dark:border-slate-800 space-y-2">
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white">Cloud Computing: Đặc tính, Mô hình triển khai & CSP</h3>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                  <strong>5 đặc tính (NIST):</strong> Tự phục vụ theo yêu cầu (On-demand self-service), truy cập mạng rộng khắp, gộp tài nguyên (Resource pooling), co giãn nhanh (Rapid elasticity), dịch vụ đo lường được (Measured service).
+                </p>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                  <strong>Mô hình triển khai:</strong> Public Cloud, Private Cloud, Hybrid Cloud, Multi-Cloud, Community Cloud.
+                </p>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                  <strong>So sánh CSP phổ biến:</strong> <strong>AWS</strong> (hệ sinh thái rộng, dịch vụ sâu nhất), <strong>Microsoft Azure</strong> (mạnh doanh nghiệp & tích hợp Windows/M365), <strong>Google Cloud (GCP)</strong> (mạnh dữ liệu lớn, AI/ML, Kubernetes). <strong>PaaS</strong> giúp dev đẩy code lên chạy nhanh mà ít bận tâm quản trị máy chủ.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SLIDE 5: TỔNG QUAN VỀ MẠNG TRONG KỶ NGUYÊN SỐ & INTERNET 4.0         -->
+        <!-- ===================================================================== -->
+        <section id="slide-5" data-slide-id="slide-5" class="reveal-section rounded-3xl border border-slate-200 bg-white p-5 sm:p-7 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4 dark:border-slate-800">
+            <div>
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-fpt-orange">Slide 05 · Networking & IoT</span>
+              <h2 class="mt-1 text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                Tổng quan về Mạng trong kỷ nguyên số & Internet 4.0
+              </h2>
+            </div>
+            <span class="rounded-xl bg-slate-100 px-3 py-1 font-mono text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+              OSI vs TCP/IP · 1G→6G · IPv6 · IoT
+            </span>
+          </div>
+
+          <!-- Tương tác đặc thù Slide 5: Sơ đồ so sánh OSI 7 tầng & TCP/IP có hiệu ứng đóng gói PDU -->
+          <div class="mt-6 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-800/40">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white">
+                  Đối chiếu mô hình OSI 7 tầng & TCP/IP + Mô phỏng đóng gói PDU
+                </h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">
+                  Bấm chạy mô phỏng gói tin để thấy dữ liệu được đóng gói từ Data → Segment → Datagram → Frame → Bits.
+                </p>
+              </div>
+              <button id="simulatePduBtn" type="button" class="rounded-xl bg-fpt-orange px-3.5 py-2 text-xs font-semibold text-white hover:bg-fpt-orangeDark">
+                📦 Chạy mô phỏng đóng gói PDU
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <div class="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
+                <div class="font-mono font-bold text-fpt-orange mb-2">MÔ HÌNH OSI (7 TẦNG)</div>
+                <div class="space-y-1.5">
+                  <div data-pdu="data" class="pdu-row flex items-center justify-between rounded-lg border border-slate-200 px-3 py-1.5 dark:border-slate-800">
+                    <span>7. Application · 6. Presentation · 5. Session</span>
+                    <span class="font-mono font-bold text-sky-600 dark:text-sky-400">Data</span>
+                  </div>
+                  <div data-pdu="segment" class="pdu-row flex items-center justify-between rounded-lg border border-slate-200 px-3 py-1.5 dark:border-slate-800">
+                    <span>4. Transport (TCP / UDP, Port)</span>
+                    <span class="font-mono font-bold text-teal-600 dark:text-teal-400">Segment / Datagram</span>
+                  </div>
+                  <div data-pdu="datagram" class="pdu-row flex items-center justify-between rounded-lg border border-slate-200 px-3 py-1.5 dark:border-slate-800">
+                    <span>3. Network (IP, Routing)</span>
+                    <span class="font-mono font-bold text-amber-600 dark:text-amber-400">Packet / Datagram</span>
+                  </div>
+                  <div data-pdu="frame" class="pdu-row flex items-center justify-between rounded-lg border border-slate-200 px-3 py-1.5 dark:border-slate-800">
+                    <span>2. Data Link (MAC, Switch, Ethernet/Wi-Fi)</span>
+                    <span class="font-mono font-bold text-fpt-orange">Frame</span>
+                  </div>
+                  <div data-pdu="bits" class="pdu-row flex items-center justify-between rounded-lg border border-slate-200 px-3 py-1.5 dark:border-slate-800">
+                    <span>1. Physical (Cáp đồng, Quang, Sóng vô tuyến)</span>
+                    <span class="font-mono font-bold text-purple-600 dark:text-purple-400">Bits (0/1)</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900 flex flex-col justify-between">
+                <div>
+                  <div class="font-mono font-bold text-teal-600 dark:text-teal-400 mb-2">MÔ HÌNH TCP/IP (4 TẦNG THỰC TẾ)</div>
+                  <div class="space-y-2">
+                    <div class="rounded-lg bg-slate-50 p-2.5 dark:bg-slate-800/60">
+                      <div class="font-bold">Application Layer</div>
+                      <div class="text-slate-500">HTTP/HTTPS, DNS, SMTP, FTP (tương ứng tầng 5–7 OSI)</div>
+                    </div>
+                    <div class="rounded-lg bg-slate-50 p-2.5 dark:bg-slate-800/60">
+                      <div class="font-bold">Transport Layer</div>
+                      <div class="text-slate-500"><strong>TCP</strong> (tin cậy, kiểm soát luồng/lỗi) vs <strong>UDP</strong> (nhanh, độ trễ thấp, streaming/game)</div>
+                    </div>
+                    <div class="rounded-lg bg-slate-50 p-2.5 dark:bg-slate-800/60">
+                      <div class="font-bold">Internet Layer</div>
+                      <div class="text-slate-500">IPv4 / IPv6, định tuyến liên mạng qua Router</div>
+                    </div>
+                    <div class="rounded-lg bg-slate-50 p-2.5 dark:bg-slate-800/60">
+                      <div class="font-bold">Network Access Layer</div>
+                      <div class="text-slate-500">Khung truyền & đường truyền vật lý cục bộ</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="pduStatusBanner" class="mt-3 rounded-xl bg-fpt-orange/10 px-3 py-2 font-mono text-xs font-semibold text-fpt-orange">
+                  Trạng thái PDU: Sẵn sàng đóng gói dữ liệu ứng dụng.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kiến thức chi tiết Slide 5: LAN/WAN, ARPANET/WWW, IPv4/IPv6, Wireless & 1G->6G, IoT -->
+          <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+            <div class="rounded-2xl border border-slate-200/80 p-4 dark:border-slate-800 space-y-2">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Mạng, Lịch sử & Địa chỉ IP</h3>
+              <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                <strong>Cấu trúc mạng:</strong> Các nút mạng (PC, Switch, Router, Server, AP) kết nối qua cáp đồng, cáp quang hoặc sóng vô tuyến. <strong>LAN</strong> (phạm vi hẹp, tốc độ cao) vs <strong>WAN</strong> (phạm vi rộng, liên kết nhiều LAN).
+              </p>
+              <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                <strong>Lịch sử:</strong> <em>ARPANET (1969)</em> đặt nền móng mạng chuyển mạch gói; <em>WWW (1991)</em> do Tim Berners-Lee khởi xướng giúp thông tin liên kết dễ dàng qua trình duyệt.
+              </p>
+              <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                <strong>IPv4 vs IPv6:</strong> IPv4 (32-bit, ~4,3 tỷ địa chỉ) cạn kiệt; <strong>IPv6</strong> (128-bit) cung cấp không gian địa chỉ khổng lồ cho hàng tỷ thiết bị kết nối.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200/80 p-4 dark:border-slate-800 space-y-2">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Không dây & Tiến hóa 1G → 6G</h3>
+              <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                <strong>Wi-Fi (IEEE 802.11)</strong> kết nối mạng cục bộ băng thông cao; <strong>Bluetooth PAN</strong> kết nối mạng cá nhân tầm ngắn tiết kiệm điện (tai nghe, wearable, cảm biến).
+              </p>
+              <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                <strong>Di động 1G → 5G:</strong> 1G (thoại analog) → 2G (thoại số, SMS) → 3G (data di động, web) → 4G LTE (băng rộng mobile, video HD) → 5G (tốc độ cao, độ trễ thấp, kết nối mật độ lớn).
+              </p>
+              <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                <strong>Tầm nhìn 6G:</strong> Hướng tới tốc độ đỉnh ~<strong>1 Tbps</strong>, độ trễ <strong>&lt; 1 ms</strong>, tích hợp AI bản địa và cảm biến không gian.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200/80 p-4 dark:border-slate-800 space-y-2">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Internet vạn vật (IoT) & Bảo mật</h3>
+              <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                <strong>Khái niệm IoT:</strong> Mạng lưới thiết bị vật lý nhúng cảm biến, phần mềm và kết nối mạng để thu thập, trao đổi và phản hồi dữ liệu tự động.
+              </p>
+              <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                <strong>Ứng dụng tiêu biểu:</strong> <em>Smart City</em> (giao thông thông minh, chiếu sáng, môi trường), <em>Y tế</em> (theo dõi sức khỏe từ xa, thiết bị y sinh), <em>Smart Home</em> (chiếu sáng, an ninh, điều hòa tự động).
+              </p>
+              <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                <strong>Bảo mật IoT:</strong> Thiết bị thường hạn chế tài nguyên tính toán nên cần đổi mật khẩu mặc định, cập nhật firmware, phân tách mạng (VLAN) và mã hóa truyền dẫn.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SLIDE 6: TƯ DUY LẬP TRÌNH & TỰ ĐỘNG HÓA                              -->
+        <!-- ===================================================================== -->
+        <section id="slide-6" data-slide-id="slide-6" class="reveal-section rounded-3xl border border-slate-200 bg-white p-5 sm:p-7 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4 dark:border-slate-800">
+            <div>
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-fpt-orange">Slide 06 · Computational Thinking & Automation</span>
+              <h2 class="mt-1 text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                Tư duy lập trình & Tự động hóa
+              </h2>
+            </div>
+            <span class="rounded-xl bg-slate-100 px-3 py-1 font-mono text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+              CT 4 Trụ cột · Vibe Coding · IaC/RPA
+            </span>
+          </div>
+
+          <!-- Tương tác đặc thù Slide 6: 4 trụ cột Computational Thinking + Vòng lặp Vibe Coding -->
+          <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- 4 Trụ cột CT -->
+            <div class="lg:col-span-7 space-y-3">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">
+                4 Trụ cột Tư duy tính toán (Computational Thinking)
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div class="rounded-2xl border border-slate-200/90 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/40">
+                  <div class="font-mono font-bold text-fpt-orange">1. DECOMPOSITION</div>
+                  <div class="mt-1 font-bold text-sm text-slate-900 dark:text-white">Phân rã bài toán</div>
+                  <p class="mt-1 text-slate-600 dark:text-slate-400">Chia bài toán lớn, phức tạp thành các bài toán con nhỏ hơn, độc lập và dễ xử lý hơn.</p>
+                </div>
+                <div class="rounded-2xl border border-slate-200/90 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/40">
+                  <div class="font-mono font-bold text-teal-600 dark:text-teal-400">2. ABSTRACTION</div>
+                  <div class="mt-1 font-bold text-sm text-slate-900 dark:text-white">Trừu tượng hóa</div>
+                  <p class="mt-1 text-slate-600 dark:text-slate-400">Giữ lại thông tin/mô hình cốt lõi liên quan tới mục tiêu, loại bỏ chi tiết gây nhiễu không cần thiết.</p>
+                </div>
+                <div class="rounded-2xl border border-slate-200/90 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/40">
+                  <div class="font-mono font-bold text-amber-600 dark:text-amber-400">3. PATTERN & GENERALIZATION</div>
+                  <div class="mt-1 font-bold text-sm text-slate-900 dark:text-white">Nhận diện mẫu & Khái quát hóa</div>
+                  <p class="mt-1 text-slate-600 dark:text-slate-400">Tìm điểm tương đồng, quy luật lặp lại để xây dựng giải pháp tổng quát áp dụng cho nhiều trường hợp.</p>
+                </div>
+                <div class="rounded-2xl border border-slate-200/90 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/40">
+                  <div class="font-mono font-bold text-sky-600 dark:text-sky-400">4. ALGORITHM DESIGN</div>
+                  <div class="mt-1 font-bold text-sm text-slate-900 dark:text-white">Thiết kế thuật toán</div>
+                  <p class="mt-1 text-slate-600 dark:text-slate-400">Xây dựng chuỗi bước rõ ràng, hữu hạn, có điểm dừng để biến Input thành Output đúng đắn và hiệu quả.</p>
+                </div>
+              </div>
+
+              <div class="rounded-2xl border border-slate-200/80 p-4 dark:border-slate-800 text-xs space-y-1.5">
+                <div class="font-bold text-slate-900 dark:text-white">Con người vs Máy tính & Giới hạn thuật toán</div>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Con người mạnh về sáng tạo, đặt câu hỏi, thấu cảm ngữ cảnh; máy tính mạnh về tốc độ tính toán lặp lại và tuân thủ logic chính xác. Không phải mọi bài toán đều giải được nhanh: <strong>độ phức tạp thời gian/không gian</strong> (như bài toán NP-khó) đặt ra giới hạn thực tế cho thuật toán.
+                </p>
+              </div>
+            </div>
+
+            <!-- Vòng lặp quy trình Vibe Coding tương tác -->
+            <div class="lg:col-span-5 rounded-2xl border border-amber-400/30 bg-gradient-to-b from-amber-500/10 to-transparent p-4 dark:bg-amber-500/5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-sm font-bold text-slate-900 dark:text-white">Vòng lặp quy trình Vibe Coding</h3>
+                  <span class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-dashed border-fpt-orange vibe-orbit-slow text-xs">↻</span>
+                </div>
+                <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">
+                  Bấm chọn từng bước trong vòng lặp để xem cách phối hợp với AI & triển khai (Vibe Deploying):
+                </p>
+
+                <div id="vibeSteps" class="mt-3 grid grid-cols-2 gap-2">
+                  <button type="button" data-vibe="describe" class="vibe-step rounded-xl border-2 border-fpt-orange bg-white p-2.5 text-left text-xs font-bold text-slate-900 dark:bg-slate-900 dark:text-white">
+                    1. Mô tả ý tưởng
+                  </button>
+                  <button type="button" data-vibe="generate" class="vibe-step rounded-xl border border-slate-200 bg-white/80 p-2.5 text-left text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-300">
+                    2. Tạo mã nguồn
+                  </button>
+                  <button type="button" data-vibe="execute" class="vibe-step rounded-xl border border-slate-200 bg-white/80 p-2.5 text-left text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-300">
+                    3. Thực thi & kiểm thử
+                  </button>
+                  <button type="button" data-vibe="refine" class="vibe-step rounded-xl border border-slate-200 bg-white/80 p-2.5 text-left text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-300">
+                    4. Tinh chỉnh & Deploy
+                  </button>
+                </div>
+
+                <div id="vibeDetailBox" class="mt-3 rounded-xl border border-slate-200 bg-white p-3.5 dark:border-slate-700 dark:bg-slate-900 text-xs">
+                  <div id="vibeStepTitle" class="font-bold text-fpt-orange">Bước 1: Mô tả ý tưởng & yêu cầu rõ ràng</div>
+                  <p id="vibeStepDesc" class="mt-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Xác định mục tiêu sản phẩm, luồng người dùng, dữ liệu đầu vào/đầu ra và ràng buộc kỹ thuật trước khi yêu cầu AI sinh code.
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-4 rounded-xl bg-white/80 dark:bg-slate-900/80 p-3 border border-slate-200/80 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
+                <strong>AI Pair Programmer & Hộp đen:</strong> AI tăng tốc viết code/test, nhưng người học vẫn phải kiểm duyệt logic, bảo mật và hiểu rủi ro "hộp đen" (khó giải thích nội suy bên trong mô hình).
+              </div>
+            </div>
+          </div>
+
+          <!-- Tự động hóa IT Automation -->
+          <div class="mt-5 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/40 text-xs">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Tự động hóa CNTT (IT Automation) & Các phương thức phát triển</h3>
+            <p class="mt-1.5 text-slate-600 dark:text-slate-300 leading-relaxed">
+              <strong>Chuỗi vận hành:</strong> <em>Trigger</em> (sự kiện kích hoạt) → <em>Scripts</em> → <em>Workflows</em>, kết hợp <em>Monitoring</em>, <em>Job Schedulers</em> và <em>APIs</em>.
+              <strong>Các mô hình:</strong> <em>BPA</em> (tự động hóa quy trình nghiệp vụ), <em>RPA</em> (robot mô phỏng thao tác giao diện người dùng), <em>IaC</em> (khai báo & cấp phát hạ tầng bằng mã như Terraform/Ansible), cùng <em>Low-code</em> và <em>No-code</em>.
+            </p>
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SLIDE 7: TRÍ TUỆ NHÂN TẠO, DỮ LIỆU & ỨNG DỤNG TRONG CÔNG VIỆC         -->
+        <!-- ===================================================================== -->
+        <section id="slide-7" data-slide-id="slide-7" class="reveal-section rounded-3xl border border-slate-200 bg-white p-5 sm:p-7 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4 dark:border-slate-800">
+            <div>
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-fpt-orange">Slide 07 · AI, Data & Productivity</span>
+              <h2 class="mt-1 text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                Trí tuệ nhân tạo, Dữ liệu & Ứng dụng trong công việc
+              </h2>
+            </div>
+            <span class="rounded-xl bg-slate-100 px-3 py-1 font-mono text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+              Lịch sử AI · Agent · Prompt Lab
+            </span>
+          </div>
+
+          <!-- Tương tác đặc thù Slide 7: Xưởng thử nghiệm Prompt Engineering -->
+          <div class="mt-6 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-800/40">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">
+              Xưởng thử nghiệm Prompt Engineering cho sinh viên CNTT
+            </h3>
+            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+              Chọn 4 thành phần (Vai trò + Ngữ cảnh + Nhiệm vụ + Định dạng) để tạo cấu trúc prompt hoàn chỉnh.
+            </p>
+
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <div>
+                <label for="promptRole" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">1. Vai trò (Role)</label>
+                <select id="promptRole" class="w-full rounded-xl border border-slate-200 bg-white p-2.5 text-slate-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+                  <option value="Gia sư lập trình năm nhất tận tâm, giải thích từng bước">Gia sư lập trình năm nhất</option>
+                  <option value="Kỹ sư kiểm thử phần mềm (QA/QC) giàu kinh nghiệm">Kỹ sư kiểm thử (QA/QC)</option>
+                  <option value="Kiến trúc sư hệ thống & dữ liệu thực chiến">Kiến trúc sư hệ thống & dữ liệu</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="promptContext" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">2. Ngữ cảnh (Context)</label>
+                <select id="promptContext" class="w-full rounded-xl border border-slate-200 bg-white p-2.5 text-slate-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+                  <option value="Sinh viên FPT Polytechnic đang làm bài tập môn nền tảng CNTT">Bài tập nền tảng CNTT</option>
+                  <option value="Dự án mini web quản lý thư viện số theo chuẩn CDIO">Dự án mini Thư viện số CDIO</option>
+                  <option value="Cần tối ưu hiệu năng truy vấn và độ an toàn dữ liệu">Tối ưu hiệu năng & an toàn dữ liệu</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="promptTask" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">3. Nhiệm vụ (Task)</label>
+                <select id="promptTask" class="w-full rounded-xl border border-slate-200 bg-white p-2.5 text-slate-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+                  <option value="Giải thích khái niệm, chỉ ra lỗi phổ biến và đưa ví dụ dễ hiểu">Giải thích & chỉ lỗi phổ biến</option>
+                  <option value="Thiết kế kiến trúc tính năng và danh sách ca kiểm thử (test cases)">Thiết kế kiến trúc & test case</option>
+                  <option value="Đề xuất cải tiến từng bước kèm lý do kỹ thuật rõ ràng">Đề xuất cải tiến có căn cứ</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="promptFormat" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">4. Định dạng (Format)</label>
+                <select id="promptFormat" class="w-full rounded-xl border border-slate-200 bg-white p-2.5 text-slate-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+                  <option value="Trình bày gạch đầu dòng ngắn gọn, có bảng so sánh và câu hỏi tự kiểm tra">Gạch đầu dòng + Bảng + Quiz</option>
+                  <option value="Chia theo từng bước đánh số kèm đoạn mã mẫu có chú thích">Từng bước + Code có chú thích</option>
+                  <option value="Tóm tắt súc tích dưới 150 từ tập trung ý chính">Tóm tắt súc tích dưới 150 từ</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mt-4 rounded-2xl border border-slate-200 bg-slate-900 p-4 text-slate-100 font-mono text-xs relative">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-amber-300 font-semibold"># PROMPT HOÀN CHỈNH MẪU</span>
+                <button id="copyPromptBtn" type="button" class="rounded-lg bg-fpt-orange px-2.5 py-1 font-sans text-[11px] font-semibold text-white hover:bg-fpt-orangeDark">
+                  Sao chép prompt
+                </button>
+              </div>
+              <pre id="promptOutput" class="whitespace-pre-wrap leading-relaxed text-slate-200"></pre>
+              <div id="copyFeedback" class="mt-2 hidden font-sans text-[11px] text-teal-300">✓ Đã sao chép prompt vào bộ nhớ tạm!</div>
+            </div>
+          </div>
+
+          <!-- Kiến thức chi tiết Slide 7: Khái niệm AI, Agent, Lịch sử, Mô hình & Dữ liệu quốc gia -->
+          <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-5 text-xs">
+            <div class="rounded-2xl border border-slate-200/80 p-4 dark:border-slate-800 space-y-2">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Khái niệm AI, Intelligent Agent & Lịch sử</h3>
+              <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                <strong>AI & Intelligent Agent:</strong> AI là khoa học/kỹ thuật xây dựng hệ thống có khả năng thực hiện tác vụ cần trí tuệ. <em>Intelligent Agent</em> (tác nhân thông minh) cảm nhận môi trường (sensors), suy luận/lập kế hoạch và hành động (actuators) hướng tới mục tiêu.
+              </p>
+              <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                <strong>Mốc lịch sử tiêu biểu:</strong> <em>Aristotle</em> (logic suy luận cổ đại) → <em>McCulloch & Pitts (1943)</em> (mô hình neuron nhân tạo đầu tiên) → <em>Alan Turing (1950)</em> ("Computing Machinery and Intelligence", phép thử Turing) → <em>Hội thảo Dartmouth (1956)</em> (khai sinh thuật ngữ Artificial Intelligence) → các giai đoạn <em>Mùa đông AI</em> (khi kỳ vọng vượt quá năng lực tính toán/dữ liệu thời điểm đó) trước khi bùng nổ mạnh mẽ trở lại.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200/80 p-4 dark:border-slate-800 space-y-2">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">AI Models, Ứng dụng & Big Data trong phát triển quốc gia</h3>
+              <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                <strong>Mô hình & Ứng dụng:</strong> Các mô hình ngôn ngữ lớn (LLM), đa phương thức, tạo sinh văn bản/hình ảnh/mã nguồn, trợ lý học tập, phân tích dữ liệu, hỗ trợ lập trình và tự động hóa quy trình công việc.
+              </p>
+              <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                <strong>Big Data & AI trong chuyển đổi mô hình phát triển quốc gia:</strong> Dữ liệu lớn kết hợp AI giúp chính quyền số, y tế, giáo dục, nông nghiệp, logistics và kinh tế số ra quyết định dựa trên bằng chứng, nâng cao năng suất lao động và năng lực cạnh tranh quốc gia.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SLIDE 8: AN TOÀN THÔNG TIN & ĐẠO ĐỨC SỐ                               -->
+        <!-- ===================================================================== -->
+        <section id="slide-8" data-slide-id="slide-8" class="reveal-section rounded-3xl border border-slate-200 bg-white p-5 sm:p-7 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4 dark:border-slate-800">
+            <div>
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-fpt-orange">Slide 08 · Security, Ethics & Law</span>
+              <h2 class="mt-1 text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                An toàn thông tin & Đạo đức số
+              </h2>
+            </div>
+            <span class="rounded-xl bg-slate-100 px-3 py-1 font-mono text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+              CIA · ISO 27000 · Deepfake · Luật VN
+            </span>
+          </div>
+
+          <!-- Tương tác đặc thù Slide 8: Thẻ lật khám phá CIA, Deepfake và các bộ luật Việt Nam -->
+          <div class="mt-6">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">
+                Thẻ lật tương tác: Bộ ba CIA, Deepfake & Khung pháp lý Việt Nam (Bấm để lật thẻ)
+              </h3>
+              <span class="text-xs text-fpt-orange font-medium">Bấm vào từng thẻ</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="flipCardsGrid">
+              <!-- Thẻ 1: Bộ ba CIA -->
+              <div class="flip-card h-52 cursor-pointer" role="button" tabindex="0">
+                <div class="flip-card-inner rounded-2xl shadow-sm">
+                  <div class="flip-card-front absolute inset-0 rounded-2xl border border-slate-200 bg-gradient-to-br from-sky-500/10 to-slate-50 p-4 dark:border-slate-700 dark:from-sky-500/15 dark:to-slate-900 flex flex-col justify-between">
+                    <span class="font-mono text-xs font-bold text-sky-600 dark:text-sky-400">BẢO MẬT · TRỤ CỘT</span>
+                    <div>
+                      <h4 class="text-base font-bold text-slate-900 dark:text-white">Bộ ba CIA Triad</h4>
+                      <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Confidentiality · Integrity · Availability</p>
+                    </div>
+                    <span class="text-[11px] font-semibold text-fpt-orange">↻ Bấm để xem chi tiết</span>
+                  </div>
+                  <div class="flip-card-back absolute inset-0 rounded-2xl border border-sky-500/40 bg-white p-4 dark:border-sky-500/40 dark:bg-slate-900 flex flex-col justify-center text-xs space-y-1.5">
+                    <p><strong>Confidentiality (Bí mật):</strong> Chỉ người/hệ thống được phép mới đọc được dữ liệu (mã hóa, phân quyền).</p>
+                    <p><strong>Integrity (Toàn vẹn):</strong> Dữ liệu chính xác, không bị sửa đổi trái phép (hash, chữ ký số).</p>
+                    <p><strong>Availability (Sẵn sàng):</strong> Hệ thống & dữ liệu truy cập được kịp thời khi cần.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Thẻ 2: ISMS & Đạo đức số / Deepfake -->
+              <div class="flip-card h-52 cursor-pointer" role="button" tabindex="0">
+                <div class="flip-card-inner rounded-2xl shadow-sm">
+                  <div class="flip-card-front absolute inset-0 rounded-2xl border border-slate-200 bg-gradient-to-br from-amber-500/10 to-slate-50 p-4 dark:border-slate-700 dark:from-amber-500/15 dark:to-slate-900 flex flex-col justify-between">
+                    <span class="font-mono text-xs font-bold text-amber-600 dark:text-amber-400">ISO 27000 · ĐẠO ĐỨC SỐ</span>
+                    <div>
+                      <h4 class="text-base font-bold text-slate-900 dark:text-white">ISMS, Đạo đức số & Deepfake</h4>
+                      <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Quản trị rủi ro thông tin & nội dung tổng hợp</p>
+                    </div>
+                    <span class="text-[11px] font-semibold text-fpt-orange">↻ Bấm để xem chi tiết</span>
+                  </div>
+                  <div class="flip-card-back absolute inset-0 rounded-2xl border border-amber-500/40 bg-white p-4 dark:border-amber-500/40 dark:bg-slate-900 flex flex-col justify-center text-xs space-y-1.5">
+                    <p><strong>ISMS (ISO 27000):</strong> Hệ thống quản lý an toàn thông tin liên tục đánh giá & xử lý rủi ro.</p>
+                    <p><strong>Deepfake:</strong> Giả mạo hình ảnh/âm thanh/video bằng AI; tiềm ẩn lừa đảo, bôi nhọ danh dự và thao túng thông tin.</p>
+                    <p><strong>Đạo đức số:</strong> Trung thực học thuật, tôn trọng quyền riêng tư và trách nhiệm xã hội.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Thẻ 3: Luật An ninh mạng -->
+              <div class="flip-card h-52 cursor-pointer" role="button" tabindex="0">
+                <div class="flip-card-inner rounded-2xl shadow-sm">
+                  <div class="flip-card-front absolute inset-0 rounded-2xl border border-slate-200 bg-gradient-to-br from-fpt-orange/10 to-slate-50 p-4 dark:border-slate-700 dark:from-fpt-orange/15 dark:to-slate-900 flex flex-col justify-between">
+                    <span class="font-mono text-xs font-bold text-fpt-orange">PHÁP LUẬT VIỆT NAM · 01</span>
+                    <div>
+                      <h4 class="text-base font-bold text-slate-900 dark:text-white">Luật An ninh mạng</h4>
+                      <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Luật số 24/2018/QH14 · Hiệu lực 01/01/2019</p>
+                    </div>
+                    <span class="text-[11px] font-semibold text-fpt-orange">↻ Bấm để xem chi tiết</span>
+                  </div>
+                  <div class="flip-card-back absolute inset-0 rounded-2xl border border-fpt-orange/40 bg-white p-4 dark:border-fpt-orange/40 dark:bg-slate-900 flex flex-col justify-center text-xs space-y-1.5">
+                    <p><strong>Văn bản:</strong> Luật An ninh mạng số 24/2018/QH14 (có hiệu lực từ 01/01/2019).</p>
+                    <p><strong>Trọng tâm:</strong> Bảo vệ an ninh quốc gia và trật tự, an toàn xã hội trên không gian mạng; phòng ngừa, xử lý hành vi xâm phạm an ninh mạng, tấn công mạng và thông tin vi phạm pháp luật.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Thẻ 4: Luật Trí tuệ nhân tạo -->
+              <div class="flip-card h-52 cursor-pointer" role="button" tabindex="0">
+                <div class="flip-card-inner rounded-2xl shadow-sm">
+                  <div class="flip-card-front absolute inset-0 rounded-2xl border border-slate-200 bg-gradient-to-br from-teal-500/10 to-slate-50 p-4 dark:border-slate-700 dark:from-teal-500/15 dark:to-slate-900 flex flex-col justify-between">
+                    <span class="font-mono text-xs font-bold text-teal-600 dark:text-teal-400">PHÁP LUẬT VIỆT NAM · 02</span>
+                    <div>
+                      <h4 class="text-base font-bold text-slate-900 dark:text-white">Luật Trí tuệ nhân tạo</h4>
+                      <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Luật số 134/2025/QH15 · Hiệu lực 01/03/2026</p>
+                    </div>
+                    <span class="text-[11px] font-semibold text-fpt-orange">↻ Bấm để xem chi tiết</span>
+                  </div>
+                  <div class="flip-card-back absolute inset-0 rounded-2xl border border-teal-500/40 bg-white p-4 dark:border-teal-500/40 dark:bg-slate-900 flex flex-col justify-center text-xs space-y-1.5">
+                    <p><strong>Văn bản:</strong> Luật Trí tuệ nhân tạo số 134/2025/QH15 (có hiệu lực từ 01/03/2026).</p>
+                    <p><strong>Trọng tâm:</strong> Thúc đẩy phát triển và ứng dụng AI an toàn, minh bạch, có trách nhiệm; quản trị rủi ro hệ thống AI, bảo vệ quyền lợi con người và tuân thủ chuẩn mực đạo đức/pháp lý.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Thẻ 5: Luật Bảo vệ dữ liệu cá nhân -->
+              <div class="flip-card h-52 cursor-pointer sm:col-span-2 lg:col-span-2" role="button" tabindex="0">
+                <div class="flip-card-inner rounded-2xl shadow-sm">
+                  <div class="flip-card-front absolute inset-0 rounded-2xl border border-slate-200 bg-gradient-to-br from-indigo-500/10 to-slate-50 p-4 dark:border-slate-700 dark:from-indigo-500/15 dark:to-slate-900 flex flex-col justify-between">
+                    <span class="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400">PHÁP LUẬT VIỆT NAM · 03</span>
+                    <div>
+                      <h4 class="text-base font-bold text-slate-900 dark:text-white">Luật Bảo vệ dữ liệu cá nhân</h4>
+                      <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Luật số 91/2025/QH15 · Hiệu lực 01/01/2026</p>
+                    </div>
+                    <span class="text-[11px] font-semibold text-fpt-orange">↻ Bấm để xem chi tiết</span>
+                  </div>
+                  <div class="flip-card-back absolute inset-0 rounded-2xl border border-indigo-500/40 bg-white p-4 dark:border-indigo-500/40 dark:bg-slate-900 flex flex-col justify-center text-xs space-y-1.5">
+                    <p><strong>Văn bản:</strong> Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 (có hiệu lực từ 01/01/2026).</p>
+                    <p><strong>Trọng tâm:</strong> Quy định nguyên tắc thu thập, xử lý, lưu trữ, chuyển giao và bảo vệ dữ liệu cá nhân; tôn trọng sự đồng ý của chủ thể dữ liệu, đánh giá tác động và ngăn chặn rò rỉ, mua bán hoặc lạm dụng dữ liệu cá nhân.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="rounded-3xl border border-slate-200/80 bg-white p-5 sm:p-6 text-center text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+          <p class="font-semibold text-slate-700 dark:text-slate-200">
+            🐝 Thư Viện Số Cá Nhân · FPT Polytechnic (PK04809) · Định hướng CDIO & Học tập chủ động
+          </p>
+          <p class="mt-1">
+            Tổng hợp 8 slide bài giảng nền tảng CNTT — Hỗ trợ ôn tập, tra cứu nhanh và thực hành tư duy số.
+          </p>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Nút Lên đầu trang -->
+  <button
+    id="backToTopBtn"
+    type="button"
+    aria-label="Lên đầu trang"
+    class="fixed bottom-6 right-6 z-40 flex h-11 w-11 translate-y-16 items-center justify-center rounded-full bg-fpt-orange text-white shadow-lg shadow-fpt-orange/30 opacity-0 pointer-events-none hover:bg-fpt-orangeDark"
+  >
+    ↑
+  </button>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. CHẾ ĐỘ SÁNG / TỐI (LIGHT / DARK MODE) + LOCALSTORAGE
+      // =========================================================================
+      const THEME_KEY = 'fpt_pk04809_theme';
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeLabel = document.getElementById('themeLabel');
+
+      function applyTheme(theme) {
+        const root = document.documentElement;
+        if (theme === 'dark') {
+          root.classList.add('dark');
+          themeIcon.textContent = '☀️';
+          themeLabel.textContent = 'Chế độ Sáng';
+        } else {
+          root.classList.remove('dark');
+          themeIcon.textContent = '🌙';
+          themeLabel.textContent = 'Chế độ Tối';
+        }
+        try {
+          localStorage.setItem(THEME_KEY, theme);
+        } catch (err) {
+          // Bỏ qua nếu môi trường chặn localStorage
+        }
+      }
+
+      // Khởi tạo chế độ theo localStorage hoặc hệ thống
+      let initialTheme = 'light';
+      try {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === 'dark' || saved === 'light') {
+          initialTheme = saved;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          initialTheme = 'dark';
+        }
+      } catch (err) {
+        initialTheme = 'light';
+      }
+      applyTheme(initialTheme);
+
+      themeToggleBtn.addEventListener('click', function () {
+        const isDark = document.documentElement.classList.contains('dark');
+        applyTheme(isDark ? 'light' : 'dark');
+      });
+
+      // =========================================================================
+      // 2. THANH TIẾN TRÌNH ĐỌC, SCROLL SPY MỤC LỤC & NÚT LÊN ĐẦU TRANG
+      // =========================================================================
+      const readingProgress = document.getElementById('readingProgress');
+      const backToTopBtn = document.getElementById('backToTopBtn');
+      const slideSections = Array.from(document.querySelectorAll('section[data-slide-id]'));
+      const desktopTocLinks = Array.from(document.querySelectorAll('#desktopToc a[data-toc-link]'));
+      const mobileTocLinks = Array.from(document.querySelectorAll('.mobile-toc[data-toc-link]'));
+
+      function updateScrollUI() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        readingProgress.style.width = progress + '%';
+
+        // Hiện/ẩn nút Lên đầu trang
+        if (scrollTop > 360) {
+          backToTopBtn.classList.remove('opacity-0', 'translate-y-16', 'pointer-events-none');
+          backToTopBtn.classList.add('opacity-100', 'translate-y-0');
+        } else {
+          backToTopBtn.classList.add('opacity-0', 'translate-y-16', 'pointer-events-none');
+          backToTopBtn.classList.remove('opacity-100', 'translate-y-0');
+        }
+
+        // Scroll Spy xác định slide đang xem
+        let activeId = slideSections[0]?.dataset.slideId || 'slide-1';
+        const triggerOffset = window.innerHeight * 0.28;
+
+        for (const sec of slideSections) {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= triggerOffset) {
+            activeId = sec.dataset.slideId;
+          }
+        }
+
+        desktopTocLinks.forEach((link) => {
+          const isMatch = link.dataset.tocLink === activeId;
+          link.classList.toggle('bg-fpt-orange/15', isMatch);
+          link.classList.toggle('text-fpt-orange', isMatch);
+          link.classList.toggle('font-bold', isMatch);
+          link.classList.toggle('text-slate-600', !isMatch);
+          link.classList.toggle('dark:text-slate-400', !isMatch);
+        });
+
+        mobileTocLinks.forEach((link) => {
+          const isMatch = link.dataset.tocLink === activeId;
+          link.classList.toggle('border-fpt-orange', isMatch);
+          link.classList.toggle('bg-fpt-orange', isMatch);
+          link.classList.toggle('text-white', isMatch);
+          if (isMatch) {
+            link.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          }
+        });
+      }
+
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      window.addEventListener('resize', updateScrollUI);
+      updateScrollUI();
+
+      backToTopBtn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // =========================================================================
+      // 3. INTERSECTION OBSERVER HIỆU ỨNG XUẤT HIỆN KHI CUỘN
+      // =========================================================================
+      const revealElements = document.querySelectorAll('.reveal-section');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+        );
+        revealElements.forEach((el) => observer.observe(el));
+      } else {
+        revealElements.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // =========================================================================
+      // 4. TƯƠNG TÁC SLIDE 1: DÒNG THỜI GIAN CMCN 1.0 -> 4.0
+      // =========================================================================
+      const irData = {
+        '1.0': {
+          title: 'CMCN 1.0 – Cơ khí hóa bằng năng lượng nước và hơi nước (~1784)',
+          badge: 'Giai đoạn 1.0',
+          desc: 'Chuyển từ lao động thủ công sang sản xuất cơ khí với máy hơi nước, máy dệt cơ khí và giao thông đường sắt, mở đầu kỷ nguyên nhà máy hiện đại.',
+          impact: 'Liên hệ CNTT 4.0 & CĐS: Tin học hóa chỉ số hóa công việc hiện có; Chuyển đổi số thay đổi cách thức tạo giá trị, vận hành và tương tác dựa trên dữ liệu & công nghệ số.'
+        },
+        '2.0': {
+          title: 'CMCN 2.0 – Điện khí hóa và sản xuất dây chuyền hàng loạt (Cuối TK 19)',
+          badge: 'Giai đoạn 2.0',
+          desc: 'Năng lượng điện, động cơ điện và dây chuyền lắp ráp tiêu chuẩn hóa giúp tăng mạnh sản lượng, giảm giá thành và hình thành các tập đoàn công nghiệp quy mô lớn.',
+          impact: 'Liên hệ CNTT 4.0 & CĐS: Chuẩn hóa quy trình và dữ liệu là nền tảng để hệ thống số vận hành đồng bộ ở quy mô lớn.'
+        },
+        '3.0': {
+          title: 'CMCN 3.0 – Tự động hóa, máy tính, bán dẫn và công nghệ thông tin (~1969)',
+          badge: 'Giai đoạn 3.0',
+          desc: 'Sự ra đời của mạch tích hợp, máy tính cá nhân, bộ điều khiển PLC, mạng máy tính và Internet mở đầu quá trình tự động hóa và tin học hóa sâu rộng.',
+          impact: 'Liên hệ CNTT 4.0 & CĐS: Tạo lớp hạ tầng số ban đầu để bước sang kết nối thông minh và ra quyết định bằng dữ liệu trong kỷ nguyên 4.0.'
+        },
+        '4.0': {
+          title: 'CMCN 4.0 – Kết nối vạn vật, dữ liệu lớn, AI và hệ thống thông minh',
+          badge: 'Giai đoạn 4.0',
+          desc: 'Hòa quyện thế giới vật lý, số và sinh học thông qua AI, IoT, Big Data và Cloud Computing, cho phép giám sát thời gian thực, dự báo và tự tối ưu hóa.',
+          impact: 'Định hướng sinh viên CNTT: Nắm chắc nền tảng kỹ thuật, rèn tư duy chủ động và làm chủ công cụ hiện đại để tham gia các bài toán Chuyển đổi số.'
+        }
+      };
+
+      const irButtons = document.querySelectorAll('.ir-btn');
+      const irTitle = document.getElementById('irTitle');
+      const irBadge = document.getElementById('irBadge');
+      const irDesc = document.getElementById('irDesc');
+      const irImpact = document.getElementById('irImpact');
+
+      irButtons.forEach((btn) => {
+        btn.addEventListener('click', function () {
+          const key = btn.dataset.ir;
+          const info = irData[key];
+          if (!info) return;
+
+          irButtons.forEach((b) => {
+            b.classList.remove('border-2', 'border-fpt-orange', 'bg-fpt-orange/10');
+            b.classList.add('border', 'border-slate-200', 'bg-slate-50', 'dark:border-slate-700', 'dark:bg-slate-800/60');
+          });
+          btn.classList.remove('border', 'border-slate-200', 'bg-slate-50', 'dark:border-slate-700', 'dark:bg-slate-800/60');
+          btn.classList.add('border-2', 'border-fpt-orange', 'bg-fpt-orange/10');
+
+          irTitle.textContent = info.title;
+          irBadge.textContent = info.badge;
+          irDesc.textContent = info.desc;
+          irImpact.textContent = info.impact;
+        });
+      });
+
+      // =========================================================================
+      // 5. TƯƠNG TÁC SLIDE 2: XUNG NHỊP IPC-S & BỘ LỌC CẤU HÌNH HỌC TẬP
+      // =========================================================================
+      const runPulseBtn = document.getElementById('runPulseBtn');
+      const stageIds = ['stage-input', 'stage-process', 'stage-output', 'stage-storage'];
+      let pulseTimer = null;
+
+      runPulseBtn.addEventListener('click', function () {
+        if (pulseTimer) {
+          clearTimeout(pulseTimer);
+        }
+        stageIds.forEach((id) => {
+          const el = document.getElementById(id);
+          const bar = el.querySelector('.stage-bar');
+          const dot = el.querySelector('.stage-dot');
+          bar.style.width = '0%';
+          bar.classList.remove('data-pulse-active');
+          dot.classList.remove('bg-fpt-orange', 'animate-ping');
+        });
+
+        stageIds.forEach((id, index) => {
+          setTimeout(() => {
+            const el = document.getElementById(id);
+            const bar = el.querySelector('.stage-bar');
+            const dot = el.querySelector('.stage-dot');
+            bar.style.width = '100%';
+            bar.classList.add('data-pulse-active');
+            dot.classList.add('bg-fpt-orange');
+          }, index * 260);
+        });
+
+        pulseTimer = setTimeout(() => {
+          stageIds.forEach((id) => {
+            const el = document.getElementById(id);
+            const bar = el.querySelector('.stage-bar');
+            const dot = el.querySelector('.stage-dot');
+            bar.classList.remove('data-pulse-active');
+            dot.classList.remove('bg-fpt-orange');
+          });
+        }, 2800);
+      });
+
+      const specProfiles = {
+        basic: {
+          cpu: 'Core i5 / Ryzen 5 (từ 6 nhân, xung nhịp ổn định)',
+          ram: '16GB RAM (DDR4/DDR5 chạy đa nhiệm mượt)',
+          storage: 'SSD 512GB NVMe · Màn hình 14"–15.6" Full HD',
+          note: 'Phù hợp lập trình nền tảng, văn phòng, học trực tuyến & làm đồ án nhỏ.'
+        },
+        'web-mobile': {
+          cpu: 'Core i5/i7 H-series hoặc Ryzen 5/7 HS/H (hỗ trợ ảo hóa tốt)',
+          ram: '16GB – 24GB RAM để chạy IDE + trình duyệt + Docker/Emulator',
+          storage: 'SSD 512GB – 1TB NVMe tốc độ đọc ghi cao',
+          note: 'Ưu tiên tản nhiệt tốt và cổng kết nối đa dạng phục vụ phát triển ứng dụng.'
+        },
+        'ai-3d': {
+          cpu: 'Core i7/i9 hoặc Ryzen 7/9 đa nhân mạnh',
+          ram: '32GB RAM (hoặc 16GB nâng cấp được) cho máy ảo & dữ liệu lớn',
+          storage: 'SSD 1TB NVMe + GPU rời (hoặc kiến trúc phù hợp tác vụ đồ họa/AI)',
+          note: 'Cân bằng giữa hiệu năng xử lý nặng, trọng lượng mang vác và ngân sách cá nhân.'
+        }
+      };
+
+      const specButtons = document.querySelectorAll('.spec-btn');
+      const specCpu = document.getElementById('specCpu');
+      const specRam = document.getElementById('specRam');
+      const specStorage = document.getElementById('specStorage');
+      const specNote = document.getElementById('specNote');
+
+      specButtons.forEach((btn) => {
+        btn.addEventListener('click', function () {
+          const key = btn.dataset.spec;
+          const profile = specProfiles[key];
+          if (!profile) return;
+
+          specButtons.forEach((b) => {
+            b.classList.remove('bg-teal-600', 'text-white');
+            b.classList.add('border', 'border-teal-600/40', 'bg-white', 'text-teal-700', 'dark:bg-slate-900', 'dark:text-teal-300');
+          });
+          btn.classList.remove('border', 'border-teal-600/40', 'bg-white', 'text-teal-700', 'dark:bg-slate-900', 'dark:text-teal-300');
+          btn.classList.add('bg-teal-600', 'text-white');
+
+          specCpu.textContent = profile.cpu;
+          specRam.textContent = profile.ram;
+          specStorage.textContent = profile.storage;
+          specNote.textContent = profile.note;
+        });
+      });
+
+      // =========================================================================
+      // 6. TƯƠNG TÁC SLIDE 3: MÔ PHỎNG CHỨC NĂNG HỆ ĐIỀU HÀNH
+      // =========================================================================
+      const osSimData = {
+        process: {
+          title: 'Quản lý tiến trình (Process & Task Manager)',
+          desc: 'OS phân bổ lát cắt thời gian CPU cho các tiến trình, theo dõi tài nguyên tiêu thụ và cho phép xử lý tiến trình treo qua Task Manager.',
+          cards: [
+            { label: 'PID 1024 · editor.exe', val: 'CPU 28% · Running', cls: 'text-fpt-orange' },
+            { label: 'PID 2048 · browser.exe', val: 'CPU 19% · Active', cls: 'text-teal-600 dark:text-teal-400' },
+            { label: 'PID 3096 · dockerd.exe', val: 'CPU 11% · Background', cls: 'text-amber-600 dark:text-amber-400' }
+          ]
+        },
+        memory: {
+          title: 'Phân bổ bộ nhớ RAM & Paging',
+          desc: 'OS ánh xạ địa chỉ ảo sang địa chỉ vật lý, quản lý phân trang (paging) và chống xung đột vùng nhớ giữa các chương trình.',
+          cards: [
+            { label: 'Kernel & OS Cache', val: '2.4 GB / 16 GB', cls: 'text-sky-600 dark:text-sky-400' },
+            { label: 'Active Applications', val: '7.8 GB / 16 GB', cls: 'text-fpt-orange' },
+            { label: 'Available Free RAM', val: '5.8 GB Ready', cls: 'text-teal-600 dark:text-teal-400' }
+          ]
+        },
+        snapshot: {
+          title: 'Snapshot, Full Backup & Incremental Backup',
+          desc: 'Kết hợp sao lưu toàn bộ định kỳ, sao lưu gia tăng phần thay đổi và Snapshot trạng thái để khôi phục nhanh khi gặp sự cố.',
+          cards: [
+            { label: 'Full Backup (Chủ nhật)', val: '120 GB · Hoàn tất', cls: 'text-teal-600 dark:text-teal-400' },
+            { label: 'Incremental (Hôm nay)', val: '1.8 GB Delta · OK', cls: 'text-amber-600 dark:text-amber-400' },
+            { label: 'VM/OS Snapshot #14', val: 'Khôi phục < 15 giây', cls: 'text-fpt-orange' }
+          ]
+        },
+        privilege: {
+          title: 'Least Privilege, ACL & MFA',
+          desc: 'Áp dụng quyền tối thiểu (Least Privilege), danh sách kiểm soát truy cập (ACL) và xác thực đa yếu tố (MFA) để thu hẹp bề mặt tấn công.',
+          cards: [
+            { label: 'User Role: Student_Dev', val: 'Least Privilege · Active', cls: 'text-teal-600 dark:text-teal-400' },
+            { label: 'ACL /project-repo', val: 'Read/Write (Owner Only)', cls: 'text-sky-600 dark:text-sky-400' },
+            { label: 'MFA Authenticator', val: '2-Step Verified · ON', cls: 'text-fpt-orange' }
+          ]
+        }
+      };
+
+      let currentOsTab = 'process';
+      const osTabs = document.querySelectorAll('.os-tab');
+      const osSimTitle = document.getElementById('osSimTitle');
+      const osSimDesc = document.getElementById('osSimDesc');
+      const osSimVisual = document.getElementById('osSimVisual');
+      const osSimActionBtn = document.getElementById('osSimActionBtn');
+
+      function renderOsSim(tabKey, randomize = false) {
+        const item = osSimData[tabKey];
+        if (!item) return;
+        osSimTitle.textContent = item.title;
+        osSimDesc.textContent = item.desc;
+
+        const dynamicCpu = randomize ? Math.floor(12 + Math.random() * 28) : 28;
+        osSimVisual.innerHTML = item.cards
+          .map((c, idx) => {
+            let displayVal = c.val;
+            if (randomize && tabKey === 'process' && idx === 0) {
+              displayVal = `CPU ${dynamicCpu}% · Running`;
+            }
+            return `
+              <div class="rounded-xl bg-slate-100 p-3 dark:bg-slate-800">
+                <div class="text-slate-500 dark:text-slate-400">${c.label}</div>
+                <div class="mt-1 text-sm font-bold ${c.cls}">${displayVal}</div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      osTabs.forEach((tab) => {
+        tab.addEventListener('click', function () {
+          currentOsTab = tab.dataset.ostab;
+          osTabs.forEach((t) => {
+            t.classList.remove('bg-fpt-orange', 'text-white');
+            t.classList.add('border', 'border-slate-200', 'bg-white', 'text-slate-700', 'dark:border-slate-700', 'dark:bg-slate-900', 'dark:text-slate-300');
+          });
+          tab.classList.remove('border', 'border-slate-200', 'bg-white', 'text-slate-700', 'dark:border-slate-700', 'dark:bg-slate-900', 'dark:text-slate-300');
+          tab.classList.add('bg-fpt-orange', 'text-white');
+          renderOsSim(currentOsTab, false);
+        });
+      });
+
+      osSimActionBtn.addEventListener('click', function () {
+        renderOsSim(currentOsTab, true);
+      });
+
+      // =========================================================================
+      // 7. TƯƠNG TÁC SLIDE 4: THÁP MÔ HÌNH ĐÁM MÂY IaaS / PaaS / SaaS
+      // =========================================================================
+      const cloudInfoMap = {
+        saas: {
+          title: 'SaaS – Software as a Service (Phần mềm như một dịch vụ)',
+          control: 'Mức độ kiểm soát: Tập trung cấu hình ứng dụng và dữ liệu người dùng; nhà cung cấp vận hành toàn bộ hạ tầng, runtime và bảo trì.',
+          examples: 'Ví dụ tiêu biểu: Google Workspace, Microsoft 365, ứng dụng web cộng tác & quản lý trực tuyến.'
+        },
+        paas: {
+          title: 'PaaS – Platform as a Service (Nền tảng như một dịch vụ)',
+          control: 'Mức độ kiểm soát: Nhà phát triển quản lý mã nguồn và cấu hình ứng dụng; nền tảng tự động hóa runtime, middleware, scaling và triển khai.',
+          examples: 'Ví dụ tiêu biểu: Nền tảng lưu trữ & triển khai ứng dụng web/API quản lý tự động (như Render, Fly.io, Heroku, App Platform).'
+        },
+        iaas: {
+          title: 'IaaS – Infrastructure as a Service (Hạ tầng như một dịch vụ)',
+          control: 'Mức độ kiểm soát: Người dùng quản lý máy ảo, hệ điều hành, mạng ảo, lưu trữ và cài đặt phần mềm; nhà cung cấp quản lý vật lý & ảo hóa.',
+          examples: 'Ví dụ tiêu biểu: Amazon EC2, Google Compute Engine, Microsoft Azure Virtual Machines.'
+        }
+      };
+
+      const cloudLayers = document.querySelectorAll('.cloud-layer');
+      const cloudTitle = document.getElementById('cloudTitle');
+      const cloudControl = document.getElementById('cloudControl');
+      const cloudExamples = document.getElementById('cloudExamples');
+
+      cloudLayers.forEach((layer) => {
+        layer.addEventListener('click', function () {
+          const key = layer.dataset.cloud;
+          const info = cloudInfoMap[key];
+          if (!info) return;
+
+          cloudLayers.forEach((l) => {
+            l.classList.remove('border-2', 'border-amber-500', 'border-teal-500', 'border-fpt-orange', 'bg-amber-500/10', 'bg-teal-500/10', 'bg-fpt-orange/10');
+            l.classList.add('border', 'border-slate-200', 'bg-white', 'dark:border-slate-700', 'dark:bg-slate-900');
+          });
+
+          layer.classList.remove('border', 'border-slate-200', 'bg-white', 'dark:border-slate-700', 'dark:bg-slate-900');
+          if (key === 'saas') layer.classList.add('border-2', 'border-amber-500', 'bg-amber-500/10');
+          if (key === 'paas') layer.classList.add('border-2', 'border-teal-500', 'bg-teal-500/10');
+          if (key === 'iaas') layer.classList.add('border-2', 'border-fpt-orange', 'bg-fpt-orange/10');
+
+          cloudTitle.textContent = info.title;
+          cloudControl.textContent = info.control;
+          cloudExamples.textContent = info.examples;
+        });
+      });
+
+      // =========================================================================
+      // 8. TƯƠNG TÁC SLIDE 5: MÔ PHỎNG ĐÓNG GÓI PDU (OSI & TCP/IP)
+      // =========================================================================
+      const simulatePduBtn = document.getElementById('simulatePduBtn');
+      const pduRows = Array.from(document.querySelectorAll('.pdu-row'));
+      const pduStatusBanner = document.getElementById('pduStatusBanner');
+
+      const pduMessages = [
+        'Bước 1: Dữ liệu ứng dụng (Data) được tạo tại tầng Application.',
+        'Bước 2: Tầng Transport (TCP/UDP) chia nhỏ & gắn Port → Segment / Datagram.',
+        'Bước 3: Tầng Network gắn địa chỉ IP nguồn/đích → Packet / Datagram.',
+        'Bước 4: Tầng Data Link gắn địa chỉ MAC & kiểm soát khung → Frame.',
+        'Bước 5: Tầng Physical chuyển Frame thành chuỗi xung tín hiệu → Bits (0/1) truyền đi!'
+      ];
+
+      simulatePduBtn.addEventListener('click', function () {
+        pduRows.forEach((r) => {
+          r.classList.remove('bg-fpt-orange/15', 'border-fpt-orange', 'font-semibold');
+        });
+
+        pduRows.forEach((row, idx) => {
+          setTimeout(() => {
+            pduRows.forEach((r) => r.classList.remove('bg-fpt-orange/15', 'border-fpt-orange', 'font-semibold'));
+            row.classList.add('bg-fpt-orange/15', 'border-fpt-orange', 'font-semibold');
+            pduStatusBanner.textContent = pduMessages[idx];
+          }, idx * 420);
+        });
+      });
+
+      // =========================================================================
+      // 9. TƯƠNG TÁC SLIDE 6: VÒNG LẶP VIBE CODING
+      // =========================================================================
+      const vibeStepsData = {
+        describe: {
+          title: 'Bước 1: Mô tả ý tưởng & yêu cầu rõ ràng',
+          desc: 'Diễn đạt bài toán, người dùng mục tiêu, tính năng mong muốn và ràng buộc công nghệ để AI hiểu đúng bối cảnh.'
+        },
+        generate: {
+          title: 'Bước 2: Tạo mã nguồn / khung giải pháp',
+          desc: 'Sử dụng AI như pair programmer để sinh cấu trúc ban đầu, thành phần giao diện hoặc hàm xử lý nhanh chóng.'
+        },
+        execute: {
+          title: 'Bước 3: Thực thi & kiểm thử thực tế',
+          desc: 'Chạy ứng dụng, kiểm tra lỗi biên dịch/runtime, xử lý trường hợp biên và xác minh kết quả đúng logic.'
+        },
+        refine: {
+          title: 'Bước 4: Tinh chỉnh & Vibe Deploying',
+          desc: 'Tối ưu giao diện, hiệu năng, bảo mật và triển khai sản phẩm lên môi trường chạy thực tế, sau đó lặp lại để hoàn thiện.'
+        }
+      };
+
+      const vibeButtons = document.querySelectorAll('.vibe-step');
+      const vibeStepTitle = document.getElementById('vibeStepTitle');
+      const vibeStepDesc = document.getElementById('vibeStepDesc');
+
+      vibeButtons.forEach((btn) => {
+        btn.addEventListener('click', function () {
+          const key = btn.dataset.vibe;
+          const info = vibeStepsData[key];
+          if (!info) return;
+
+          vibeButtons.forEach((b) => {
+            b.classList.remove('border-2', 'border-fpt-orange', 'font-bold');
+            b.classList.add('border', 'border-slate-200', 'dark:border-slate-700', 'font-semibold');
+          });
+          btn.classList.remove('border', 'border-slate-200', 'dark:border-slate-700', 'font-semibold');
+          btn.classList.add('border-2', 'border-fpt-orange', 'font-bold');
+
+          vibeStepTitle.textContent = info.title;
+          vibeStepDesc.textContent = info.desc;
+        });
+      });
+
+      // =========================================================================
+      // 10. TƯƠNG TÁC SLIDE 7: XƯỞNG THỬ NGHIỆM PROMPT ENGINEERING
+      // =========================================================================
+      const promptRole = document.getElementById('promptRole');
+      const promptContext = document.getElementById('promptContext');
+      const promptTask = document.getElementById('promptTask');
+      const promptFormat = document.getElementById('promptFormat');
+      const promptOutput = document.getElementById('promptOutput');
+      const copyPromptBtn = document.getElementById('copyPromptBtn');
+      const copyFeedback = document.getElementById('copyFeedback');
+
+      function updatePromptPreview() {
+        const text =
+          `[Vai trò]: ${promptRole.value}.\n` +
+          `[Ngữ cảnh]: ${promptContext.value}.\n` +
+          `[Nhiệm vụ]: ${promptTask.value}.\n` +
+          `[Định dạng]: ${promptFormat.value}. Nếu thông tin chưa đủ, hãy đặt tối đa 2 câu hỏi làm rõ trước khi trả lời.`;
+        promptOutput.textContent = text;
+      }
+
+      [promptRole, promptContext, promptTask, promptFormat].forEach((el) => {
+        el.addEventListener('change', updatePromptPreview);
+      });
+      updatePromptPreview();
+
+      copyPromptBtn.addEventListener('click', function () {
+        const textToCopy = promptOutput.textContent;
+        let copied = false;
+
+        try {
+          const tempArea = document.createElement('textarea');
+          tempArea.value = textToCopy;
+          tempArea.setAttribute('readonly', '');
+          tempArea.style.position = 'fixed';
+          tempArea.style.opacity = '0';
+          document.body.appendChild(tempArea);
+          tempArea.select();
+          copied = document.execCommand('copy');
+          document.body.removeChild(tempArea);
+        } catch (err) {
+          copied = false;
+        }
+
+        if (copied) {
+          copyFeedback.textContent = '✓ Đã sao chép prompt vào bộ nhớ tạm!';
+        } else {
+          copyFeedback.textContent = 'ℹ Hãy bôi đen và sao chép trực tiếp nội dung prompt phía trên.';
+        }
+        copyFeedback.classList.remove('hidden');
+        setTimeout(() => copyFeedback.classList.add('hidden'), 2400);
+      });
+
+      // =========================================================================
+      // 11. TƯƠNG TÁC SLIDE 8: THẺ LẬT CIA, DEEPFAKE & LUẬT VIỆT NAM
+      // =========================================================================
+      const flipCards = document.querySelectorAll('.flip-card');
+      flipCards.forEach((card) => {
+        card.addEventListener('click', function () {
+          card.classList.toggle('is-flipped');
+        });
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            card.classList.toggle('is-flipped');
+          }
+        });
+      });
+
+      // =========================================================================
+      // 12. TÌM KIẾM TỪ KHÓA NHANH TRONG TOÀN BỘ THƯ VIỆN
+      // =========================================================================
+      const searchInput = document.getElementById('searchInput');
+      const searchControls = document.getElementById('searchControls');
+      const searchCount = document.getElementById('searchCount');
+      const prevMatchBtn = document.getElementById('prevMatchBtn');
+      const nextMatchBtn = document.getElementById('nextMatchBtn');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const contentRoot = document.getElementById('contentRoot');
+
+      let matchedMarks = [];
+      let currentMatchIdx = -1;
+
+      function clearHighlights() {
+        const marks = contentRoot.querySelectorAll('mark.search-hl');
+        marks.forEach((mark) => {
+          const parent = mark.parentNode;
+          parent.replaceChild(document.createTextNode(mark.textContent), mark);
+          parent.normalize();
+        });
+        matchedMarks = [];
+        currentMatchIdx = -1;
+      }
+
+      function escapeRegex(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+
+      function focusMatch(index) {
+        if (!matchedMarks.length) return;
+        matchedMarks.forEach((m) => m.classList.remove('ring-2', 'ring-fpt-orange', 'bg-fpt-orange/40'));
+        currentMatchIdx = ((index % matchedMarks.length) + matchedMarks.length) % matchedMarks.length;
+        const target = matchedMarks[currentMatchIdx];
+        target.classList.add('ring-2', 'ring-fpt-orange', 'bg-fpt-orange/40');
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        searchCount.textContent = `${currentMatchIdx + 1}/${matchedMarks.length}`;
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        const trimmed = query.trim();
+        if (!trimmed) {
+          searchControls.classList.add('hidden');
+          searchControls.classList.remove('flex');
+          return;
+        }
+
+        const regex = new RegExp(`(${escapeRegex(trimmed)})`, 'gi');
+        const walker = document.createTreeWalker(contentRoot, NodeFilter.SHOW_TEXT, {
+          acceptNode: function (node) {
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            const parentTag = node.parentElement?.tagName;
+            if (['SCRIPT', 'STYLE', 'TEXTAREA', 'SELECT', 'OPTION', 'BUTTON'].includes(parentTag)) {
+              return NodeFilter.FILTER_REJECT;
+            }
+            return regex.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+          }
+        });
+
+        const textNodes = [];
+        let currentNode;
+        while ((currentNode = walker.nextNode())) {
+          textNodes.push(currentNode);
+        }
+
+        textNodes.forEach((node) => {
+          regex.lastIndex = 0;
+          const parts = node.nodeValue.split(regex);
+          if (parts.length <= 1) return;
+
+          const frag = document.createDocumentFragment();
+          parts.forEach((part) => {
+            if (!part) return;
+            regex.lastIndex = 0;
+            if (regex.test(part)) {
+              const mark = document.createElement('mark');
+              mark.className = 'search-hl rounded px-0.5 bg-amber-300/70 text-slate-900 dark:bg-amber-400/40 dark:text-amber-100';
+              mark.textContent = part;
+              frag.appendChild(mark);
+              matchedMarks.push(mark);
+            } else {
+              frag.appendChild(document.createTextNode(part));
+            }
+          });
+          node.parentNode.replaceChild(frag, node);
+        });
+
+        searchControls.classList.remove('hidden');
+        searchControls.classList.add('flex');
+
+        if (matchedMarks.length > 0) {
+          focusMatch(0);
+        } else {
+          searchCount.textContent = '0';
+        }
+      }
+
+      let searchDebounce = null;
+      searchInput.addEventListener('input', function () {
+        clearTimeout(searchDebounce);
+        searchDebounce = setTimeout(() => performSearch(searchInput.value), 160);
+      });
+
+      nextMatchBtn.addEventListener('click', function () {
+        if (matchedMarks.length) focusMatch(currentMatchIdx + 1);
+      });
+
+      prevMatchBtn.addEventListener('click', function () {
+        if (matchedMarks.length) focusMatch(currentMatchIdx - 1);
+      });
+
+      clearSearchBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        clearHighlights();
+        searchControls.classList.add('hidden');
+        searchControls.classList.remove('flex');
+      });
+    })();
+  </script>
+</body>
+</html>
